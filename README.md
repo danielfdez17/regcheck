@@ -1,66 +1,111 @@
-# RegCheck Frontend
+# RegCheck
 
-React + Vite + TypeScript UI for RegCheck. The API lives in [regcheck-backend](https://github.com/your-org/regcheck-backend).
+GDPR compliance checklist application. This repository contains the React + Vite frontend. The API lives in [regcheck-backend](https://github.com/danielfdez17/regcheck-backend).
 
-## Quick start (development)
+A person outside the project should be able to start the product from this README without extra help.
 
-1. `cp .env.example .env`
-2. `make install`
-3. Start backend in **regcheck-backend**: `make dev` (port 8000)
-4. Start frontend: `make dev` → http://localhost:3001
+## What the product does
 
-API calls go directly to `VITE_API_BASE_URL` (`http://localhost:8000`).
+1. Register or sign in.
+2. Describe the company context.
+3. Generate a prioritized GDPR checklist with recommended controls.
+4. Track status, attach evidence metadata, and export HTML, CSV, Markdown, or PDF.
 
-## Local production testing
+## Prerequisites
 
-Backend must be running on port 8000.
-
-| Command | How the API is reached |
-|--------|-------------------------|
-| `make preview` | Production build; browser → `http://localhost:8000` |
-| `make up` | Docker + nginx on :3001; browser → `http://localhost:8000` (same as dev) |
+- Git
+- Docker Engine + Docker Compose plugin **or** Node.js 22 + pnpm 11 and Python 3.12
+- The backend repository cloned next to this one:
 
 ```bash
-# Option A: Vite preview (no Docker)
-make preview
-
-# Option B: Production-like nginx container
-make up
+git clone https://github.com/danielfdez17/regcheck.git
+git clone https://github.com/danielfdez17/regcheck-backend.git
 ```
 
-## Docker / Railway (deployed frontend)
+Expected layout:
+
+```text
+parent/
+  regcheck/
+  regcheck-backend/
+```
+
+## Fastest start: full stack with Docker
+
+From this repository:
 
 ```bash
-make up   # local only; see above
+cp .env.example .env
+make up-fullstack
 ```
 
-On Railway, set:
+Then open:
 
-```env
-REGCHECK_API_BASE_URL=https://your-backend.up.railway.app
-```
+- UI: http://localhost:3001
+- API docs: http://localhost:8000/api/docs
 
-The browser uses same-origin `/api/...`; nginx proxies to the backend (no CORS). Do not point the SPA at the backend URL on Railway.
+Demo account (seeded automatically):
 
-## Quality checks
+- Email: `demo@example.com`
+- Password: `DemoRegCheck1!`
+
+Stop the stack with:
 
 ```bash
-make ci
+docker compose -f docker-compose.fullstack.yml down
 ```
 
-## PDF generation
-The PDF report has been generated from the markdown file [[PROJECT-REPORT]] using a [python script](https://github.com/danielfdez17/univers42scripts/blob/main-functional/md-to-pdf/md-to-pdf.py).
+## Local development (two terminals)
 
-To generate a PDF from a Markdown file using the python script mentioned above execute the following commands:
-```
-git clone https://github.com/danielfdez17/univers42scripts.git
-cd univers42scripts
-git switch main-functional
-cd md-to-pdf
-python3 -m venv myvenv
-source /myvenv/bin/activate
-pip install -r requiremnts.txt
-python3 md-to-pdf.py <route/to/desired/mardown_file.MD>
+Backend:
+
+```bash
+cd ../regcheck-backend
+cp .env.example .env
+make install
+make dev
 ```
 
-> [!important] After running those commands both PDF and HTML files will be generated in the same route of the markdown file.
+Frontend:
+
+```bash
+cp .env.example .env
+make install
+make dev
+```
+
+Open http://localhost:3001. The browser calls the API at `VITE_API_BASE_URL` (`http://localhost:8000`).
+
+## Other run modes
+
+| Command | Result |
+|---------|--------|
+| `make preview` | Production frontend build; API must already be on port 8000 |
+| `make up` | Frontend nginx container only; API must already be on port 8000 |
+| `make ci` | Typecheck, lint, and production build |
+| `make audit` | Production dependency audit |
+
+## Basic usage
+
+1. Sign in with the demo account or create a new one. Passwords need 12+ characters with upper, lower, digit, and symbol.
+2. Create an assessment and fill company type, departments, service, cloud/VPN/building toggles, and the follow-up questions that appear.
+3. Save the assessment, mark checklist items, and add evidence URLs or notes.
+4. Export CSV, Markdown, or PDF from a saved assessment. HTML export works on the live preview and can be printed to PDF.
+
+## Project structure
+
+```text
+frontend/                 React SPA
+docs/obsidian/            Knowledge base and Practice 3 working docs
+docker-compose.yml        Frontend container only
+docker-compose.fullstack.yml
+                          Frontend + backend + Postgres
+```
+
+## Tests
+
+Frontend CI currently runs typecheck, lint, and build. Backend automated tests live in `regcheck-backend` and are executed with `make test`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
