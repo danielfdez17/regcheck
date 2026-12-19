@@ -32,6 +32,10 @@
       "label": "Alta prioridad",
       "description": "{{done}} de {{total}} marcados como TERMINADO · controles a abordar primero"
     },
+    "score": {
+      "label": "Puntuación de cumplimiento",
+      "description": "Porcentaje de elementos de la lista marcados como TERMINADO"
+    },
     "history": {
       "label": "Historial de evaluaciones",
       "description": "Capturas persistentes en SQLite"
