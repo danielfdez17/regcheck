@@ -62,6 +62,17 @@ up: ## Start production-like frontend container (backend must run on host :8000)
 	@echo -e "$(SUCCESS) Frontend running: http://localhost:$${FRONTEND_PORT:-3001}$(RESET)"
 	@echo -e "$(INFO) API proxied to host.docker.internal:$${BACKEND_PORT:-8000}$(RESET)"
 
+.PHONY: up-fullstack
+up-fullstack: ## Start frontend, backend, and Postgres from sibling repositories
+	@$(call print_banner,Start full RegCheck stack)
+	@if [ ! -d "$(ROOT)../regcheck-backend" ]; then \
+		echo -e "$(WARN) Expected sibling repository at ../regcheck-backend$(RESET)"; \
+		exit 1; \
+	fi
+	@docker compose -f $(ROOT)docker-compose.fullstack.yml up -d --build
+	@echo -e "$(SUCCESS) Frontend: http://localhost:$${FRONTEND_PORT:-3001}$(RESET)"
+	@echo -e "$(SUCCESS) Backend:  http://localhost:$${BACKEND_PORT:-8000}/api/docs$(RESET)"
+
 .PHONY: preview
 preview: build ## Run production build locally via Vite preview (calls backend on :8000)
 	@$(call print_banner,Run production build via Vite preview)
@@ -103,6 +114,12 @@ lint: ## Run ESLint with zero-tolerance for warnings
 	@$(call print_banner,Run ESLint)
 	@pnpm --dir frontend run lint
 	@echo -e "$(SUCCESS) No lint errors$(RESET)"
+
+.PHONY: audit
+audit: ## Audit frontend dependencies for known vulnerabilities
+	@$(call print_banner,Audit frontend dependencies)
+	@pnpm --dir frontend audit --prod || true
+	@echo -e "$(SUCCESS) Dependency audit complete$(RESET)"
 
 .PHONY: ci
 ci: ## Run local CI checks
