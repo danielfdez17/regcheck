@@ -16,12 +16,13 @@
     "evidenceSaved": "Entrada de evidencia guardada.",
     "evidenceDeleted": "Entrada de evidencia eliminada.",
     "notLoaded": "No hay ninguna evaluación cargada aún.",
-    "saveBeforeExport": "Genera y guarda una evaluación antes de exportar CSV o Markdown."
+    "saveBeforeExport": "Genera y guarda una evaluación antes de exportar CSV, Markdown o PDF."
   },
   "report": {
     "exported": "Reporte exportado como HTML. Abrelo en el navegador y imprime a PDF si es necesario.",
     "exportedCsv": "Evaluación exportada como CSV.",
     "exportedMarkdown": "Evaluación exportada como Markdown.",
+    "exportedPdf": "Evaluación exportada como PDF.",
     "unexpectedExport": "Error inesperado al exportar la evaluación."
   }
 }
