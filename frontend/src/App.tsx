@@ -16,7 +16,9 @@ import { useAppTranslation } from "./i18n/hooks/use-app-translation";
 import {
   getAssessment,
   type AuthUser,
+  type AssessmentHistoryItem,
   type AssessmentHistoryResponse,
+  type AssessmentSummary,
   type GDPRAssessmentResponse,
 } from "./lib/regcheck-api";
 
@@ -52,6 +54,43 @@ type AuthenticatedContentProps = {
 
 function getUserName(user: AuthUser | null): string {
   return user === null ? "" : `${user.first_name} ${user.last_name}`;
+}
+
+function emptyAssessmentSummary(): AssessmentSummary {
+  return {
+    selected_rule_count: 0,
+    total_items: 0,
+    done_items: 0,
+    high_priority_items: 0,
+    high_priority_done_items: 0,
+    medium_priority_items: 0,
+    low_priority_items: 0,
+    recommended_rule_count: 0,
+    compliance_score_percent: 0,
+  };
+}
+
+function summaryFromHistoryItem(
+  item: AssessmentHistoryItem | undefined,
+): AssessmentSummary {
+  if (item === undefined) {
+    return emptyAssessmentSummary();
+  }
+
+  return {
+    selected_rule_count: item.selected_rule_count,
+    total_items: item.total_items,
+    done_items: item.done_items,
+    high_priority_items: item.high_priority_items,
+    high_priority_done_items: item.high_priority_done_items,
+    medium_priority_items: item.medium_priority_items,
+    low_priority_items: item.low_priority_items,
+    recommended_rule_count: item.selected_rule_count,
+    compliance_score_percent:
+      item.total_items === 0
+        ? 0
+        : Math.round((item.done_items / item.total_items) * 100),
+  };
 }
 
 function AuthenticatedShell({
@@ -219,7 +258,13 @@ function AuthenticatedApp() {
       ? assessmentHistory
       : pageData.assessmentHistory;
 
-  const dashboardMetrics = activeView === "editor" ? liveDashboard : null;
+  const dashboardMetrics =
+    activeView === "editor"
+      ? liveDashboard
+      : {
+          summary: summaryFromHistoryItem(visibleAssessmentHistory.items[0]),
+          historyCount: visibleAssessmentHistory.items.length,
+        };
 
   function openNewAssessment() {
     setActiveAssessment(null);
