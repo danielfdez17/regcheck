@@ -246,9 +246,34 @@ export function buildAssessmentReportHtml({
               ${renderTableRow("Reglas seleccionadas", selectedRules.length > 0 ? selectedRules.join("; ") : "Ninguna")}
               ${renderTableRow("Reglas recomendadas", recommendedRules.length > 0 ? recommendedRules.join("; ") : "Ninguna")}
               ${renderTableRow("Checklist total", String(assessment.summary.total_items))}
+              ${renderTableRow(
+                "Puntuación de cumplimiento",
+                `${assessment.summary.compliance_score_percent ?? 0}%`,
+              )}
               ${renderTableRow("Prioridad alta", String(assessment.summary.high_priority_items))}
               ${renderTableRow("Prioridad media", String(assessment.summary.medium_priority_items))}
               ${renderTableRow("Prioridad baja", String(assessment.summary.low_priority_items))}
+              ${renderTableRow(
+                "Notas DevSecOps",
+                companyProfile?.development_lifecycle_notes || "N/A",
+              )}
+              ${renderTableRow("Proveedor cloud", companyProfile?.cloud_provider || "N/A")}
+              ${renderTableRow(
+                "VPN con MFA",
+                companyProfile?.supports_remote_work_vpn
+                  ? companyProfile.vpn_mfa_enabled
+                    ? "Sí"
+                    : "No"
+                  : "N/A",
+              )}
+              ${renderTableRow(
+                "Controles físicos",
+                companyProfile?.physical_control_notes || "N/A",
+              )}
+              ${renderTableRow(
+                "Monitorización cyber",
+                companyProfile?.cyber_monitoring_notes || "N/A",
+              )}
             </tbody>
           </table>
         </section>
