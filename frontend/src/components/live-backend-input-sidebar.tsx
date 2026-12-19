@@ -38,6 +38,7 @@ type LiveBackendInputSidebarProps = {
   onExportReport: () => void;
   onExportCsv: () => void;
   onExportMarkdown: () => void;
+  onExportPdf: () => void;
   errorMessage: string | null;
   statusMessage: string | null;
 };
@@ -78,6 +79,7 @@ export function LiveBackendInputSidebar({
   onExportReport,
   onExportCsv,
   onExportMarkdown,
+  onExportPdf,
   errorMessage,
   statusMessage,
 }: Readonly<LiveBackendInputSidebarProps>) {
@@ -370,6 +372,15 @@ export function LiveBackendInputSidebar({
             type="button"
           >
             {t("sidebar.exportMarkdown")}
+          </button>
+
+          <button
+            className="secondary-button"
+            disabled={selectedRuleIds.length === 0}
+            onClick={onExportPdf}
+            type="button"
+          >
+            {t("sidebar.exportPdf")}
           </button>
 
           <p className="status-hint">{t("sidebar.exportHint")}</p>
