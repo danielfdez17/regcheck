@@ -113,6 +113,10 @@ function buildPrioritySummary(checklistItems: ChecklistItem[]) {
   );
 }
 
+function complianceScorePercent(doneItems: number, totalItems: number): number {
+  return totalItems === 0 ? 0 : Math.round((doneItems / totalItems) * 100);
+}
+
 function normalizeEvidenceDraft(value: string): string {
   return value.trim();
 }
@@ -172,7 +176,9 @@ export default function GdprPlayground({
     initialCompanyProfile?.service_description ?? "",
   );
   const [requestedFrameworks, setRequestedFrameworks] = useState<string[]>(
-    initialCompanyProfile?.requested_frameworks ?? ["gdpr"],
+    (initialCompanyProfile?.requested_frameworks ?? ["gdpr"]).filter(
+      (framework) => framework !== "iso_27001",
+    ),
   );
   const [usesCloud, setUsesCloud] = useState(
     initialCompanyProfile?.uses_cloud ?? false,
@@ -187,11 +193,21 @@ export default function GdprPlayground({
     currentAssessment?.selected_rules.map((rule) => rule.id) ??
       [selector.available_rules[0]?.id ?? ""].filter(Boolean),
   );
-  const [developmentLifecycleNotes, setDevelopmentLifecycleNotes] = useState("");
-  const [cloudProvider, setCloudProvider] = useState("");
-  const [vpnMfaEnabled, setVpnMfaEnabled] = useState(false);
-  const [physicalControlNotes, setPhysicalControlNotes] = useState("");
-  const [cyberMonitoringNotes, setCyberMonitoringNotes] = useState("");
+  const [developmentLifecycleNotes, setDevelopmentLifecycleNotes] = useState(
+    initialCompanyProfile?.development_lifecycle_notes ?? "",
+  );
+  const [cloudProvider, setCloudProvider] = useState(
+    initialCompanyProfile?.cloud_provider ?? "",
+  );
+  const [vpnMfaEnabled, setVpnMfaEnabled] = useState(
+    initialCompanyProfile?.vpn_mfa_enabled ?? false,
+  );
+  const [physicalControlNotes, setPhysicalControlNotes] = useState(
+    initialCompanyProfile?.physical_control_notes ?? "",
+  );
+  const [cyberMonitoringNotes, setCyberMonitoringNotes] = useState(
+    initialCompanyProfile?.cyber_monitoring_notes ?? "",
+  );
   const [itemEvidenceDrafts, setItemEvidenceDrafts] = useState<
     Record<string, { notes: string; referenceUrl: string }>
   >({});
@@ -204,52 +220,19 @@ export default function GdprPlayground({
 
   const liveCompanyProfile = useMemo(
     () => {
-      const vpnMfaLabel = vpnMfaEnabled ? "yes" : "no";
-
       return {
         company_type: companyType,
         department_types: departmentTypes,
-        service_description: [
-          serviceDescription.trim(),
-          departmentTypes.includes("development") && developmentLifecycleNotes.trim()
-            ? i18n.t("profileNotes.devLifecycle", {
-                ns: "playground",
-                notes: developmentLifecycleNotes.trim(),
-              })
-            : "",
-          usesCloud && cloudProvider.trim()
-            ? i18n.t("profileNotes.cloudProvider", {
-                ns: "playground",
-                provider: cloudProvider.trim(),
-              })
-            : "",
-          supportsRemoteWorkVpn
-            ? i18n.t("profileNotes.vpnMfaEnabled", {
-                ns: "playground",
-                value: vpnMfaLabel,
-              })
-            : "",
-          hasPhysicalBuildings && physicalControlNotes.trim()
-            ? i18n.t("profileNotes.physicalControls", {
-                ns: "playground",
-                notes: physicalControlNotes.trim(),
-              })
-            : "",
-          (departmentTypes.includes("cyber") ||
-            serviceDescription.toLowerCase().includes("soc")) &&
-          cyberMonitoringNotes.trim()
-            ? i18n.t("profileNotes.cyberMonitoring", {
-                ns: "playground",
-                notes: cyberMonitoringNotes.trim(),
-              })
-            : "",
-        ]
-          .filter(Boolean)
-          .join(" | "),
+        service_description: serviceDescription.trim(),
         requested_frameworks: requestedFrameworks,
         uses_cloud: usesCloud,
         has_physical_buildings: hasPhysicalBuildings,
         supports_remote_work_vpn: supportsRemoteWorkVpn,
+        development_lifecycle_notes: developmentLifecycleNotes.trim(),
+        cloud_provider: cloudProvider.trim(),
+        vpn_mfa_enabled: vpnMfaEnabled,
+        physical_control_notes: physicalControlNotes.trim(),
+        cyber_monitoring_notes: cyberMonitoringNotes.trim(),
       };
     },
     [
@@ -310,6 +293,10 @@ export default function GdprPlayground({
         medium_priority_items: summary.medium_priority_items,
         low_priority_items: summary.low_priority_items,
         recommended_rule_count: recommendedRuleIds.length,
+        compliance_score_percent: complianceScorePercent(
+          summary.done_items,
+          summary.total_items,
+        ),
       },
     };
   }, [
@@ -381,6 +368,7 @@ export default function GdprPlayground({
           ? await createAssessment(saveInput)
           : await updateAssessment(liveAssessment.assessment_id, saveInput);
       setCurrentAssessment(nextAssessment);
+      setSelectedRuleIds(nextAssessment.selected_rules.map((rule) => rule.id));
       syncAssessmentHistory(nextAssessment);
       const generatedAt = formatTimestamp(nextAssessment.created_at);
       setStatusMessage(
@@ -557,7 +545,7 @@ export default function GdprPlayground({
     setErrorMessage(null);
   }
 
-  async function handleExportAssessment(format: "csv" | "markdown") {
+  async function handleExportAssessment(format: "csv" | "markdown" | "pdf") {
     if (liveAssessment.assessment_id === "draft-preview") {
       setErrorMessage(tErrors("assessment.saveBeforeExport"));
       return;
@@ -566,7 +554,7 @@ export default function GdprPlayground({
     try {
       setErrorMessage(null);
       const blob = await exportAssessment(liveAssessment.assessment_id, format);
-      const extension = format === "csv" ? "csv" : "md";
+      const extension = format === "markdown" ? "md" : format;
       downloadBlob(
         blob,
         `regcheck-assessment-${liveAssessment.assessment_id}.${extension}`,
@@ -574,7 +562,9 @@ export default function GdprPlayground({
       setStatusMessage(
         format === "csv"
           ? tErrors("report.exportedCsv")
-          : tErrors("report.exportedMarkdown"),
+          : format === "pdf"
+            ? tErrors("report.exportedPdf")
+            : tErrors("report.exportedMarkdown"),
       );
     } catch (error) {
       const message =
@@ -638,6 +628,9 @@ export default function GdprPlayground({
         }}
         onExportMarkdown={() => {
           void handleExportAssessment("markdown");
+        }}
+        onExportPdf={() => {
+          void handleExportAssessment("pdf");
         }}
         onGenerateAssessment={() => {
           void handleGenerateChecklist();
