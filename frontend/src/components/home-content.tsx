@@ -137,6 +137,11 @@ export function DashboardMetrics({
         </span>
       </article>
       <article className="metric-card">
+        <p className="metric-label">{t("metrics.score.label")}</p>
+        <strong>{summary.compliance_score_percent}%</strong>
+        <span>{t("metrics.score.description")}</span>
+      </article>
+      <article className="metric-card">
         <p className="metric-label">{t("metrics.history.label")}</p>
         <strong>{historyCount}</strong>
         <span>{t("metrics.history.description")}</span>
