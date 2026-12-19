@@ -32,6 +32,10 @@
       "label": "High priority",
       "description": "{{done}} of {{total}} marked DONE · controls to address first"
     },
+    "score": {
+      "label": "Compliance score",
+      "description": "Share of checklist items marked DONE"
+    },
     "history": {
       "label": "Assessment history",
       "description": "Stored snapshots in SQLite"
