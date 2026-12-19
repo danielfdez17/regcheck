@@ -59,6 +59,11 @@ export interface CompanyProfileInput {
   uses_cloud: boolean;
   has_physical_buildings: boolean;
   supports_remote_work_vpn: boolean;
+  development_lifecycle_notes?: string;
+  cloud_provider?: string;
+  vpn_mfa_enabled?: boolean;
+  physical_control_notes?: string;
+  cyber_monitoring_notes?: string;
 }
 
 export interface ChecklistItem {
@@ -108,6 +113,7 @@ export interface AssessmentSummary {
   medium_priority_items: number;
   low_priority_items: number;
   recommended_rule_count: number;
+  compliance_score_percent: number;
 }
 
 export interface GDPRAssessmentResponse {
@@ -209,11 +215,16 @@ async function requestJson<T>({ path, ...init }: RequestOptions): Promise<T> {
     headers.Authorization = `Bearer ${authToken}`;
   }
 
-  const response = await fetch(buildApiUrl(getApiBaseUrl(), path), {
-    ...init,
-    headers,
-    cache: "no-store",
-  });
+  let response: Response;
+  try {
+    response = await fetch(buildApiUrl(getApiBaseUrl(), path), {
+      ...init,
+      headers,
+      cache: "no-store",
+    });
+  } catch {
+    throw new Error("The backend is unavailable. Check that the API is running.");
+  }
 
   if (response.status === 401 && onUnauthorized !== null) {
     onUnauthorized();
@@ -348,7 +359,7 @@ export async function updateAssessment(
   });
 }
 
-export type AssessmentExportFormat = "csv" | "markdown";
+export type AssessmentExportFormat = "csv" | "markdown" | "pdf";
 
 export async function exportAssessment(
   assessmentId: string,
@@ -359,17 +370,22 @@ export async function exportAssessment(
     headers.Authorization = `Bearer ${authToken}`;
   }
 
-  const response = await fetch(
-    buildApiUrl(
-      getApiBaseUrl(),
-      `/api/v1/gdpr/assessments/${assessmentId}/export?format=${format}`,
-    ),
-    {
-      method: "GET",
-      headers,
-      cache: "no-store",
-    },
-  );
+  let response: Response;
+  try {
+    response = await fetch(
+      buildApiUrl(
+        getApiBaseUrl(),
+        `/api/v1/gdpr/assessments/${assessmentId}/export?format=${format}`,
+      ),
+      {
+        method: "GET",
+        headers,
+        cache: "no-store",
+      },
+    );
+  } catch {
+    throw new Error("The backend is unavailable. Check that the API is running.");
+  }
 
   if (response.status === 401 && onUnauthorized !== null) {
     onUnauthorized();
