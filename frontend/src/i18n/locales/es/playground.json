@@ -71,7 +71,8 @@
     "exportReport": "Exportar informe HTML",
     "exportCsv": "Exportar CSV",
     "exportMarkdown": "Exportar Markdown",
-    "exportHint": "El HTML se genera en el navegador. CSV y Markdown se descargan desde la API después de guardar la evaluación."
+    "exportPdf": "Exportar PDF",
+    "exportHint": "El HTML se genera en el navegador. CSV, Markdown y PDF se descargan desde la API después de guardar la evaluación."
   },
   "output": {
     "kicker": "Salida de evaluación",
