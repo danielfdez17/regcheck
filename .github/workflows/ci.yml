@@ -46,3 +46,7 @@ jobs:
 
       - name: Build
         run: make build
+
+      - name: Dependency audit
+        run: make audit
+        continue-on-error: true
