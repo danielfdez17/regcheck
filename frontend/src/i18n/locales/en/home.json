@@ -1,71 +1,66 @@
 {
-  "eyebrow": "RegCheck MVP",
-  "hero": {
-    "title": "Turn regulatory rules into clear actions.",
-    "description": "The first GDPR domain mode now supports company profile intake, service-driven recommendations, and evidence-focused checklists."
-  },
-  "badges": {
-    "ariaAvailableMode": "Available mode",
-    "domainMode": "GDPR domain mode",
-    "checklistEntities": "Checklist entities",
-    "backendConnected": "Backend connected",
-    "backendDisconnected": "Backend disconnected"
-  },
+  "eyebrow": "Compliance workspace",
   "loading": {
-    "backendStatus": "Backend status",
+    "backendStatus": "Workspace status",
     "connecting": "Connecting...",
-    "fetching": "The frontend is fetching the initial selector state.",
-    "selector": "Loading the GDPR rule selector and generating the first checklist.",
-    "session": "Restoring your authenticated session."
+    "fetching": "Loading the assessment workspace.",
+    "selector": "Loading GDPR controls for this workspace.",
+    "session": "Restoring your session."
   },
   "metrics": {
     "ariaLabel": "Assessment summary metrics",
-    "selectedRules": {
-      "label": "Selected rules",
-      "description": "Persisted profile-driven controls"
-    },
-    "checklistItems": {
-      "label": "Checklist items",
-      "description": "{{done}} of {{total}} marked DONE · items ready for evidence collection"
-    },
-    "highPriority": {
-      "label": "High priority",
-      "description": "{{done}} of {{total}} marked DONE · controls to address first"
-    },
     "score": {
       "label": "Compliance score",
-      "description": "Share of checklist items marked DONE"
+      "description": "Share of checklist items marked done"
+    },
+    "openHighPriority": {
+      "label": "Open high-priority items",
+      "description": "High-priority controls still requiring work"
+    },
+    "checklistItems": {
+      "label": "Completed items",
+      "description": "{{done}} of {{total}} controls complete"
     },
     "history": {
-      "label": "Assessment history",
-      "description": "Stored snapshots in SQLite"
+      "label": "Saved assessments",
+      "description": "Assessments stored in this workspace"
     }
   },
   "dashboard": {
     "ariaLabel": "Assessment dashboard",
+    "title": "Dashboard",
+    "lead": "Review the latest assessment posture and reopen saved work.",
     "backToDashboard": "Back to dashboard",
     "actions": {
-      "kicker": "Dashboard",
-      "title": "Choose what to work on",
-      "description": "Start a new assessment or reopen a saved one. Existing assessments stay editable so teams can continue evidence collection over time.",
-      "newAssessment": "Create new assessment",
-      "continueLatest": "Continue latest assessment",
+      "newAssessment": "Create assessment",
+      "continueLatest": "Open latest",
       "loadingAssessment": "Loading assessment..."
     },
     "history": {
-      "kicker": "Saved assessments",
-      "title": "Assessment summaries",
+      "kicker": "Assessments",
+      "title": "Assessment history",
       "count": "{{count}} saved",
-      "empty": "No saved assessments yet. Create a new assessment to start building history.",
+      "empty": "No assessments yet. Create one to start tracking controls and evidence.",
       "noServiceDescription": "No service description",
-      "summary": "{{done}} of {{total}} items done · {{rules}} selected rules",
-      "openAssessment": "View and edit",
-      "unexpectedLoadError": "The assessment could not be loaded."
+      "summary": "{{done}} of {{total}} items done · {{rules}} controls",
+      "openAssessment": "Open",
+      "unexpectedLoadError": "The assessment could not be loaded.",
+      "columns": {
+        "assessment": "Assessment",
+        "status": "Progress",
+        "score": "Score",
+        "date": "Updated",
+        "action": "Action"
+      }
     }
   },
+  "editor": {
+    "title": "Assessment",
+    "lead": "Capture the company profile, then work the control checklist and evidence."
+  },
   "selectorUnavailable": {
-    "kicker": "Default rule selector",
-    "title": "Rule unavailable",
-    "message": "The frontend could not load the backend selector, so no live input controls are available yet."
+    "kicker": "Workspace",
+    "title": "Controls unavailable",
+    "message": "The GDPR control catalog could not be loaded, so assessments cannot be started yet."
   }
 }
