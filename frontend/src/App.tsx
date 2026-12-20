@@ -5,9 +5,9 @@ import AppShell, { AppFooter, AppNavbar } from "./components/app-shell";
 import AuthPage from "./components/auth-page";
 import {
   AssessmentDashboard,
-  HeroSection,
   DashboardMetrics,
   LoadingOverview,
+  PageHeader,
   SelectorUnavailable,
 } from "./components/home-content";
 import GdprPlayground, { type LiveDashboardState } from "./gdpr-playground";
@@ -26,6 +26,8 @@ type AuthenticatedView = "dashboard" | "editor";
 type NavItem = {
   label: string;
   href: string;
+  current?: boolean;
+  onSelect?: () => void;
 };
 
 type AuthenticatedShellProps = {
@@ -48,6 +50,7 @@ type AuthenticatedContentProps = {
   onInputSidebarOpenChange: (isOpen: boolean) => void;
   onLiveDashboardChange: (dashboard: LiveDashboardState) => void;
   onOpenAssessment: (assessmentId: string) => void;
+  onOpenLatestAssessment: () => void;
   onReturnToDashboard: () => void;
   pageData: HomePageData;
 };
@@ -93,6 +96,10 @@ function summaryFromHistoryItem(
   };
 }
 
+function defaultProfileOpen(): boolean {
+  return globalThis.matchMedia("(min-width: 1025px)").matches;
+}
+
 function AuthenticatedShell({
   children,
   navItems,
@@ -126,39 +133,64 @@ function AuthenticatedContent({
   onInputSidebarOpenChange,
   onLiveDashboardChange,
   onOpenAssessment,
+  onOpenLatestAssessment,
   onReturnToDashboard,
   pageData,
 }: Readonly<AuthenticatedContentProps>) {
   const { t } = useAppTranslation("home");
-  const { connected, errorMessage, selector } = pageData;
-  const sidebarStateClassName = isInputSidebarOpen
-    ? "sidebar-open"
-    : "sidebar-closed";
-  const pageBodyClassName =
-    activeView === "editor"
-      ? `page-body ${sidebarStateClassName}`
-      : "page-body";
+  const { errorMessage, selector } = pageData;
+  const latestAssessment = assessmentHistory.items[0];
 
   if (selector === null) {
     return (
       <>
-        <HeroSection connected={connected} errorMessage={errorMessage} />
-
-        {dashboardMetrics ? (
-          <DashboardMetrics
-            historyCount={dashboardMetrics.historyCount}
-            summary={dashboardMetrics.summary}
-          />
-        ) : null}
-
+        <PageHeader
+          errorMessage={errorMessage}
+          title={t("dashboard.title")}
+        />
         <SelectorUnavailable message={t("selectorUnavailable.message")} />
       </>
     );
   }
 
   return (
-    <div className={pageBodyClassName}>
-      <HeroSection connected={connected} errorMessage={errorMessage} />
+    <>
+      <PageHeader
+        actions={
+          activeView === "dashboard" ? (
+            <>
+              <button
+                className="primary-button"
+                onClick={onCreateAssessment}
+                type="button"
+              >
+                {t("dashboard.actions.newAssessment")}
+              </button>
+              <button
+                className="secondary-button"
+                disabled={latestAssessment === undefined || isLoadingAssessment}
+                onClick={onOpenLatestAssessment}
+                type="button"
+              >
+                {isLoadingAssessment
+                  ? t("dashboard.actions.loadingAssessment")
+                  : t("dashboard.actions.continueLatest")}
+              </button>
+            </>
+          ) : (
+            <button
+              className="secondary-button"
+              onClick={onReturnToDashboard}
+              type="button"
+            >
+              {t("dashboard.backToDashboard")}
+            </button>
+          )
+        }
+        errorMessage={errorMessage}
+        lead={activeView === "dashboard" ? t("dashboard.lead") : t("editor.lead")}
+        title={activeView === "dashboard" ? t("dashboard.title") : t("editor.title")}
+      />
 
       {dashboardMetrics ? (
         <DashboardMetrics
@@ -181,13 +213,6 @@ function AuthenticatedContent({
         </>
       ) : (
         <div id="playground">
-          <button
-            className="secondary-button dashboard-back-button"
-            onClick={onReturnToDashboard}
-            type="button"
-          >
-            {t("dashboard.backToDashboard")}
-          </button>
           <GdprPlayground
             key={activeAssessment?.assessment_id ?? "new-assessment"}
             initialAssessment={activeAssessment}
@@ -200,7 +225,7 @@ function AuthenticatedContent({
           />
         </div>
       )}
-    </div>
+    </>
   );
 }
 
@@ -224,8 +249,28 @@ function AuthenticatedApp() {
   );
 
   const navItems = [
-    { label: t("nav.overview", { ns: "common" }), href: "#overview" },
-    { label: t("nav.playground", { ns: "common" }), href: "#playground" },
+    {
+      label: t("nav.dashboard", { ns: "common" }),
+      href: "#overview",
+      current: activeView === "dashboard",
+      onSelect: returnToDashboard,
+    },
+    {
+      label: t("nav.assessments", { ns: "common" }),
+      href: "#playground",
+      current: activeView === "editor",
+      onSelect: () => {
+        if (activeView === "editor") {
+          return;
+        }
+        const latestAssessment = visibleAssessmentHistory.items[0];
+        if (latestAssessment === undefined) {
+          openNewAssessment();
+          return;
+        }
+        void openSavedAssessment(latestAssessment.assessment_id);
+      },
+    },
   ];
   const handleLogout = () => {
     void logout();
@@ -271,6 +316,7 @@ function AuthenticatedApp() {
     setActiveView("editor");
     setAssessmentLoadError(null);
     setLiveDashboard(null);
+    setIsInputSidebarOpen(defaultProfileOpen());
   }
 
   async function openSavedAssessment(assessmentId: string) {
@@ -282,6 +328,7 @@ function AuthenticatedApp() {
       setActiveAssessment(assessment);
       setActiveView("editor");
       setLiveDashboard(null);
+      setIsInputSidebarOpen(defaultProfileOpen());
     } catch (error) {
       const message =
         error instanceof Error
@@ -303,7 +350,7 @@ function AuthenticatedApp() {
   return (
     <AuthenticatedShell navItems={navItems} onLogout={handleLogout} user={user}>
       <main className="app-main">
-        <div className="page">
+        <div className="page" id="overview">
           <AuthenticatedContent
             activeAssessment={activeAssessment}
             activeView={activeView}
@@ -318,6 +365,12 @@ function AuthenticatedApp() {
             onLiveDashboardChange={setLiveDashboard}
             onOpenAssessment={(assessmentId) => {
               void openSavedAssessment(assessmentId);
+            }}
+            onOpenLatestAssessment={() => {
+              const latestAssessment = visibleAssessmentHistory.items[0];
+              if (latestAssessment !== undefined) {
+                void openSavedAssessment(latestAssessment.assessment_id);
+              }
             }}
             onReturnToDashboard={returnToDashboard}
             pageData={pageData}
