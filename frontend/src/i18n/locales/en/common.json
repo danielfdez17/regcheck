@@ -1,16 +1,16 @@
 {
   "brand": {
     "name": "RegCheck",
-    "tagline": "GDPR Compliance Workspace"
+    "tagline": "GDPR compliance workspace"
   },
   "nav": {
-    "overview": "Overview",
-    "playground": "Playground",
+    "dashboard": "Dashboard",
+    "assessments": "Assessments",
     "ariaPrimary": "Primary"
   },
   "footer": {
-    "version": "RegCheck v1",
-    "description": "SQLite-backed GDPR assessments with evidence-focused checklists."
+    "version": "RegCheck",
+    "description": "Owner workspace for GDPR assessments, controls, and evidence."
   },
   "theme": {
     "legend": "Theme mode",
