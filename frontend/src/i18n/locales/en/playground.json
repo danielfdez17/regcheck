@@ -1,14 +1,15 @@
 {
   "sidebar": {
-    "kicker": "Live backend input",
-    "title": "Build the company profile and choose the controls",
-    "description": "Every assessment is stored in SQLite, so the dashboard keeps a real history instead of discarding each result after render.",
-    "openAria": "Open Live Backend Input sidebar",
+    "kicker": "Company profile",
+    "title": "Profile and applicable controls",
+    "description": "Describe the company context, select the controls in scope, and save the assessment.",
+    "openAria": "Open company profile",
+    "openLabel": "Company profile",
     "sections": {
       "companyType": "Company type",
       "serviceDescription": "Service description",
       "departmentTypes": "Department types",
-      "rulesApplicable": "Rules to be applicable"
+      "rulesApplicable": "Applicable controls"
     },
     "companyType": {
       "label": "Company type",
@@ -16,7 +17,7 @@
     },
     "serviceDescription": {
       "label": "Service description",
-      "serviceLabel": "Service to be audited",
+      "serviceLabel": "Service to be assessed",
       "serviceHint": "Describe what the company does.",
       "placeholder": "Cyber SOC services, web audits, satellite telemetry...",
       "ariaLabel": "Service description"
@@ -25,7 +26,7 @@
       "label": "Department types"
     },
     "rulesApplicable": {
-      "label": "Rules to be applicable"
+      "label": "Applicable controls"
     },
     "frameworks": {
       "label": "Applicable frameworks"
@@ -40,7 +41,7 @@
       "remoteWorkVpnAria": "Remote work over VPN"
     },
     "dynamicFollowUps": {
-      "label": "Dynamic follow-up questions",
+      "label": "Follow-up questions",
       "development": {
         "title": "Development follow-up",
         "hint": "Describe secure SDLC or DevSecOps practices.",
@@ -48,7 +49,7 @@
       },
       "cloud": {
         "title": "Cloud follow-up",
-        "hint": "Primary cloud provider/environment.",
+        "hint": "Primary cloud provider or environment.",
         "ariaLabel": "Cloud provider"
       },
       "vpnMfa": {
@@ -57,7 +58,7 @@
       },
       "physical": {
         "title": "Physical controls follow-up",
-        "hint": "Summarize access controls/camera coverage.",
+        "hint": "Summarize access controls and camera coverage.",
         "ariaLabel": "Physical controls"
       },
       "cyber": {
@@ -66,55 +67,41 @@
         "ariaLabel": "Cyber monitoring notes"
       }
     },
-    "generateAssessment": "Generate assessment",
+    "generateAssessment": "Save assessment",
     "savingAssessment": "Saving assessment...",
-    "exportReport": "Export HTML report",
-    "exportCsv": "Export CSV",
-    "exportMarkdown": "Export Markdown",
-    "exportPdf": "Export PDF",
-    "exportHint": "HTML is generated in the browser. CSV, Markdown, and PDF are downloaded from the API after the assessment is saved."
+    "export": "Export",
+    "exportReport": "HTML",
+    "exportCsv": "CSV",
+    "exportMarkdown": "Markdown",
+    "exportPdf": "PDF",
+    "exportHint": "HTML is generated in the browser. CSV, Markdown, and PDF download from the API after the assessment is saved."
   },
   "output": {
-    "kicker": "Assessment output",
-    "metrics": {
-      "selectedRules": {
-        "label": "Selected rules",
-        "description": "Controls selected for this company context"
-      },
-      "checklistItems": {
-        "label": "Checklist items",
-        "description": "{{done}} of {{total}} marked DONE · items that now need evidence"
-      },
-      "highPriority": {
-        "label": "High priority",
-        "description": "{{done}} of {{total}} marked DONE · items to address first"
-      },
-      "recommendations": {
-        "label": "Recommendations",
-        "description": "Rules suggested by the profile"
-      }
-    },
-    "recommendedRules": "Recommended rules from profile",
-    "selectedRules": "Selected rules",
+    "kicker": "Control checklist",
+    "empty": "Save the company profile to generate the control checklist.",
+    "recommendedRules": "Recommended controls from the profile",
+    "selectedRules": "Selected controls",
     "checklistItems": "Checklist items",
-    "history": "Assessment history",
+    "history": "Recent assessments",
     "noServiceDescription": "No service description",
-    "historySummary": "{{done}} of {{total}} done · {{high}} high priority · {{rules}} rules"
+    "historySummary": "{{done}} of {{total}} done · {{high}} high priority · {{rules}} controls"
   },
   "checklist": {
     "status": "Status",
     "statusOptionsAria": "Checklist status options",
     "statusLabels": {
-      "pending": "PENDING",
-      "in_progress": "IN PROGRESS",
-      "done": "DONE"
+      "pending": "Pending",
+      "in_progress": "In progress",
+      "done": "Done"
     },
     "unsavedDraft": "Unsaved evidence draft",
+    "addEvidence": "Add evidence",
+    "hideEvidence": "Hide evidence form",
     "evidenceNotesPlaceholder": "Evidence notes or location details",
     "evidenceUrlPlaceholder": "Evidence URL (optional)",
-    "saveEvidence": "Save evidence metadata",
-    "updateEvidence": "Update evidence metadata",
-    "savedEntries": "Saved evidence entries: {{count}}",
+    "saveEvidence": "Save evidence",
+    "updateEvidence": "Update evidence",
+    "savedEntries": "Saved evidence: {{count}}",
     "noUrlSaved": "No URL saved",
     "operatorEvidenceNote": "Operator evidence note",
     "preview": {
