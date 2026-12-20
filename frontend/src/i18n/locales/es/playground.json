@@ -1,14 +1,15 @@
 {
   "sidebar": {
-    "kicker": "Entrada en vivo del backend",
-    "title": "Crea el perfil de la empresa y elige los controles",
-    "description": "Cada evaluación se almacena en SQLite, por lo que el tablero mantiene un historial real en lugar de descartar cada resultado después de renderizar.",
-    "openAria": "Abrir la barra lateral de entrada en vivo del backend",
+    "kicker": "Perfil de la empresa",
+    "title": "Perfil y controles aplicables",
+    "description": "Describe el contexto de la empresa, selecciona los controles en alcance y guarda la evaluación.",
+    "openAria": "Abrir el perfil de la empresa",
+    "openLabel": "Perfil de la empresa",
     "sections": {
       "companyType": "Tipo de empresa",
       "serviceDescription": "Descripción del servicio",
       "departmentTypes": "Tipos de departamento",
-      "rulesApplicable": "Reglas aplicables"
+      "rulesApplicable": "Controles aplicables"
     },
     "companyType": {
       "label": "Tipo de empresa",
@@ -16,7 +17,7 @@
     },
     "serviceDescription": {
       "label": "Descripción del servicio",
-      "serviceLabel": "Servicio a auditar",
+      "serviceLabel": "Servicio a evaluar",
       "serviceHint": "Describe lo que hace la empresa.",
       "placeholder": "Servicios de SOC cibernético, auditorías web, telemetría de satélite...",
       "ariaLabel": "Descripción del servicio"
@@ -25,7 +26,7 @@
       "label": "Tipos de departamento"
     },
     "rulesApplicable": {
-      "label": "Reglas aplicables"
+      "label": "Controles aplicables"
     },
     "frameworks": {
       "label": "Frameworks aplicables"
@@ -40,7 +41,7 @@
       "remoteWorkVpnAria": "Trabajo remoto sobre VPN"
     },
     "dynamicFollowUps": {
-      "label": "Preguntas de seguimiento dinámico",
+      "label": "Preguntas de seguimiento",
       "development": {
         "title": "Seguimiento de desarrollo",
         "hint": "Describe prácticas seguras de SDLC o DevSecOps.",
@@ -48,7 +49,7 @@
       },
       "cloud": {
         "title": "Seguimiento de cloud",
-        "hint": "Proveedor de cloud principal/entorno.",
+        "hint": "Proveedor o entorno de cloud principal.",
         "ariaLabel": "Proveedor de cloud"
       },
       "vpnMfa": {
@@ -57,7 +58,7 @@
       },
       "physical": {
         "title": "Seguimiento de controles físicos",
-        "hint": "Resume los controles de acceso/cobertura de cámaras.",
+        "hint": "Resume los controles de acceso y la cobertura de cámaras.",
         "ariaLabel": "Controles físicos"
       },
       "cyber": {
@@ -66,55 +67,41 @@
         "ariaLabel": "Notas de monitorización cibernética"
       }
     },
-    "generateAssessment": "Generar evaluación",
+    "generateAssessment": "Guardar evaluación",
     "savingAssessment": "Guardando evaluación...",
-    "exportReport": "Exportar informe HTML",
-    "exportCsv": "Exportar CSV",
-    "exportMarkdown": "Exportar Markdown",
-    "exportPdf": "Exportar PDF",
+    "export": "Exportar",
+    "exportReport": "HTML",
+    "exportCsv": "CSV",
+    "exportMarkdown": "Markdown",
+    "exportPdf": "PDF",
     "exportHint": "El HTML se genera en el navegador. CSV, Markdown y PDF se descargan desde la API después de guardar la evaluación."
   },
   "output": {
-    "kicker": "Salida de evaluación",
-    "metrics": {
-      "selectedRules": {
-        "label": "Reglas seleccionadas",
-        "description": "Controles seleccionados para este contexto de empresa"
-      },
-      "checklistItems": {
-        "label": "Elementos de la lista de verificación",
-        "description": "{{done}} de {{total}} marcados como TERMINADO · elementos que ahora necesitan evidencias"
-      },
-      "highPriority": {
-        "label": "Alta prioridad",
-        "description": "{{done}} de {{total}} marcados como TERMINADO · elementos a abordar primero"
-      },
-      "recommendations": {
-        "label": "Recomendaciones",
-        "description": "Reglas sugeridas por el perfil"
-      }
-    },
-    "recommendedRules": "Reglas recomendadas por el perfil",
-    "selectedRules": "Reglas seleccionadas",
-    "checklistItems": "Elementos de la lista de verificación",
-    "history": "Historial de evaluaciones",
+    "kicker": "Lista de controles",
+    "empty": "Guarda el perfil de la empresa para generar la lista de controles.",
+    "recommendedRules": "Controles recomendados por el perfil",
+    "selectedRules": "Controles seleccionados",
+    "checklistItems": "Elementos de la lista",
+    "history": "Evaluaciones recientes",
     "noServiceDescription": "No hay descripción del servicio",
-    "historySummary": "{{done}} de {{total}} terminados · {{high}} alta prioridad · {{rules}} reglas"
+    "historySummary": "{{done}} de {{total}} hechos · {{high}} alta prioridad · {{rules}} controles"
   },
   "checklist": {
     "status": "Estado",
-    "statusOptionsAria": "Opciones de estado de la lista de verificación",
+    "statusOptionsAria": "Opciones de estado de la lista",
     "statusLabels": {
-      "pending": "PENDIENTE",
-      "in_progress": "EN PROCESO",
-      "done": "TERMINADO"
+      "pending": "Pendiente",
+      "in_progress": "En proceso",
+      "done": "Hecho"
     },
     "unsavedDraft": "Borrador de evidencia sin guardar",
+    "addEvidence": "Añadir evidencia",
+    "hideEvidence": "Ocultar formulario de evidencia",
     "evidenceNotesPlaceholder": "Notas de evidencia o detalles de ubicación",
     "evidenceUrlPlaceholder": "URL de evidencia (opcional)",
-    "saveEvidence": "Guardar metadatos de evidencia",
-    "updateEvidence": "Actualizar metadatos de evidencia",
-    "savedEntries": "Entradas de evidencia guardadas: {{count}}",
+    "saveEvidence": "Guardar evidencia",
+    "updateEvidence": "Actualizar evidencia",
+    "savedEntries": "Evidencias guardadas: {{count}}",
     "noUrlSaved": "No hay URL guardada",
     "operatorEvidenceNote": "Notas de evidencia del operador",
     "preview": {
