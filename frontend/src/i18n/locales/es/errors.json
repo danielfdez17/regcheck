@@ -1,28 +1,28 @@
 {
   "backend": {
-    "noRules": "Backend está accesible pero no hay reglas GDPR configuradas.",
-    "unexpectedConnection": "Error inesperado al conectar con el backend."
+    "noRules": "El catálogo de controles está disponible, pero no hay reglas GDPR configuradas.",
+    "unexpectedConnection": "El espacio de trabajo no pudo conectar con el servicio de evaluaciones."
   },
   "assessment": {
-    "unexpectedGenerate": "Error inesperado al generar la evaluación.",
-    "saveBeforeEdit": "Genera y guarda una evaluación antes de editar los elementos de la lista de verificación.",
-    "unexpectedUpdate": "Error inesperado al actualizar el elemento de la lista de verificación.",
+    "unexpectedGenerate": "No se pudo generar la evaluación.",
+    "saveBeforeEdit": "Guarda la evaluación antes de editar los elementos de la lista.",
+    "unexpectedUpdate": "No se pudo actualizar el elemento de la lista.",
     "addEvidenceBeforeSave": "Añade notas o una URL de evidencia antes de guardar.",
-    "unexpectedEvidenceSave": "Error inesperado al guardar los metadatos de la evidencia.",
-    "unexpectedEvidenceDelete": "Error inesperado al eliminar los metadatos de la evidencia.",
+    "unexpectedEvidenceSave": "No se pudo guardar la evidencia.",
+    "unexpectedEvidenceDelete": "No se pudo eliminar la evidencia.",
     "savedAt": "Evaluación guardada el {{generatedAt}} ({{count}} elementos).",
-    "updatedItem": "Elemento de la lista de verificación actualizado \"{{title}}\".",
+    "updatedItem": "Elemento de la lista actualizado \"{{title}}\".",
     "evidenceUpdated": "Entrada de evidencia actualizada.",
     "evidenceSaved": "Entrada de evidencia guardada.",
     "evidenceDeleted": "Entrada de evidencia eliminada.",
     "notLoaded": "No hay ninguna evaluación cargada aún.",
-    "saveBeforeExport": "Genera y guarda una evaluación antes de exportar CSV, Markdown o PDF."
+    "saveBeforeExport": "Guarda la evaluación antes de exportar CSV, Markdown o PDF."
   },
   "report": {
-    "exported": "Reporte exportado como HTML. Abrelo en el navegador y imprime a PDF si es necesario.",
+    "exported": "Informe HTML exportado. Ábrelo en el navegador e imprímelo a PDF si lo necesitas.",
     "exportedCsv": "Evaluación exportada como CSV.",
     "exportedMarkdown": "Evaluación exportada como Markdown.",
     "exportedPdf": "Evaluación exportada como PDF.",
-    "unexpectedExport": "Error inesperado al exportar la evaluación."
+    "unexpectedExport": "No se pudo exportar la evaluación."
   }
 }
