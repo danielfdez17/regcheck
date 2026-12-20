@@ -7,6 +7,8 @@ import ThemeToggle from "../theme-toggle";
 type NavItem = {
   label: string;
   href: string;
+  current?: boolean;
+  onSelect?: () => void;
 };
 
 type AppShellProps = {
@@ -43,7 +45,17 @@ export function AppNavbar({
 
         <nav aria-label={t("nav.ariaPrimary")} className="app-nav-links">
           {navItems.map((item) => (
-            <a href={item.href} key={item.href}>
+            <a
+              aria-current={item.current ? "page" : undefined}
+              href={item.href}
+              key={item.href}
+              onClick={(event) => {
+                if (item.onSelect !== undefined) {
+                  event.preventDefault();
+                  item.onSelect();
+                }
+              }}
+            >
               {item.label}
             </a>
           ))}
