@@ -153,6 +153,7 @@ export default function GdprPlayground({
   onLiveDashboardChange,
 }: Readonly<GdprPlaygroundProps>) {
   const { t } = useAppTranslation("playground");
+  const { t: tCommon } = useAppTranslation("common");
   const { t: tErrors } = useAppTranslation("errors");
   const [selector] = useState(initialSelector);
   const [currentAssessment, setCurrentAssessment] =
@@ -603,8 +604,32 @@ export default function GdprPlayground({
     );
   }
 
+  const isSavedAssessment = liveAssessment.assessment_id !== "draft-preview";
+
   return (
     <section className="playground-layout">
+      <button
+        aria-label={t("sidebar.openAria")}
+        className="secondary-button profile-drawer-toggle"
+        onClick={() => {
+          onInputSidebarOpenChange(true);
+        }}
+        type="button"
+      >
+        {t("sidebar.openLabel")}
+      </button>
+      {isInputSidebarOpen ? (
+        <button
+          aria-label={tCommon("actions.close")}
+          className="drawer-backdrop"
+          data-open="true"
+          onClick={() => {
+            onInputSidebarOpenChange(false);
+          }}
+          type="button"
+        />
+      ) : null}
+      <div className="assessment-workspace">
       <LiveBackendInputSidebar
         cloudProvider={cloudProvider}
         companyType={companyType}
@@ -622,21 +647,8 @@ export default function GdprPlayground({
         onCompanyTypeChange={setCompanyType}
         onCyberMonitoringNotesChange={setCyberMonitoringNotes}
         onDevelopmentLifecycleNotesChange={setDevelopmentLifecycleNotes}
-        onExportReport={handleExportReport}
-        onExportCsv={() => {
-          void handleExportAssessment("csv");
-        }}
-        onExportMarkdown={() => {
-          void handleExportAssessment("markdown");
-        }}
-        onExportPdf={() => {
-          void handleExportAssessment("pdf");
-        }}
         onGenerateAssessment={() => {
           void handleGenerateChecklist();
-        }}
-        onOpen={() => {
-          onInputSidebarOpenChange(true);
         }}
         onPhysicalControlNotesChange={setPhysicalControlNotes}
         onServiceDescriptionChange={setServiceDescription}
@@ -667,88 +679,135 @@ export default function GdprPlayground({
       />
 
       <div className="playground-main">
-        <article className="panel panel-highlight">
+        <article className="panel">
+          <p className="panel-kicker">{t("output.kicker")}</p>
+          {liveAssessment.checklist_items.length === 0 ? (
+            <p className="status-note">{t("output.empty")}</p>
+          ) : (
+            <>
+              <h2>{liveAssessment.domain_mode.label}</h2>
+              <p className="panel-copy">{liveAssessment.domain_mode.description}</p>
 
-        <p className="panel-kicker">{t("output.kicker")}</p>
-        {liveAssessment ? (
-          <>
-            <h2>{liveAssessment.domain_mode.label}</h2>
-            <p>{liveAssessment.domain_mode.description}</p>
+              <ResponseBlock title={t("output.recommendedRules")}>
+                {liveAssessment.recommended_rule_ids.map((ruleId) => (
+                  <li key={ruleId}>
+                    {selector.available_rules.find((rule) => rule.id === ruleId)?.label}
+                  </li>
+                ))}
+              </ResponseBlock>
 
-            <ResponseBlock title={t("output.recommendedRules")}>
-              {liveAssessment.recommended_rule_ids.map((ruleId) => (
-                <li key={ruleId}>{selector.available_rules.find((rule) => rule.id === ruleId)?.label}</li>
-              ))}
-            </ResponseBlock>
-
-            <ResponseBlock title={t("output.selectedRules")}>
-              {liveAssessment.selected_rules.map((rule) => (
-                <li key={rule.id}>{rule.label}</li>
-              ))}
-            </ResponseBlock>
-
-            <ResponseBlock title={t("output.checklistItems")}>
-              {liveAssessment.checklist_items.map((item) => {
-                const currentDraft = itemEvidenceDrafts[item.id] ?? {
-                  notes: "",
-                  referenceUrl: "",
-                };
-                const hasUnsavedEvidenceDraft =
-                  normalizeEvidenceDraft(currentDraft.notes).length > 0 ||
-                  normalizeEvidenceDraft(currentDraft.referenceUrl).length > 0;
-                const isEditingExistingEvidence =
-                  itemEvidenceEditIds[item.id] !== undefined &&
-                  itemEvidenceEditIds[item.id] !== null;
+              {liveAssessment.selected_rules.map((rule) => {
+                const ruleItems = liveAssessment.checklist_items.filter(
+                  (item) => item.rule_id === rule.id,
+                );
 
                 return (
-                  <ChecklistItemRow
-                    evidenceDraft={currentDraft}
-                    hasUnsavedEvidenceDraft={hasUnsavedEvidenceDraft}
-                    isEditingExistingEvidence={isEditingExistingEvidence}
-                    item={item}
-                    key={item.id}
-                    onCancelEdit={() => {
-                      cancelEditingEvidenceEntry(item.id);
-                    }}
-                    onDeleteEvidenceEntry={(entryId) => {
-                      void handleDeleteEvidenceEntry(item, entryId);
-                    }}
-                    onEditEvidenceEntry={(entry) => {
-                      startEditingEvidenceEntry(item.id, entry);
-                    }}
-                    onEvidenceNotesChange={(notes) => {
-                      updateEvidenceDraft(item.id, {
-                        notes,
-                        referenceUrl: currentDraft.referenceUrl,
-                      });
-                    }}
-                    onEvidenceUrlChange={(referenceUrl) => {
-                      updateEvidenceDraft(item.id, {
-                        notes: currentDraft.notes,
-                        referenceUrl,
-                      });
-                    }}
-                    onSaveEvidence={() => {
-                      void handleSaveEvidenceEntry(item);
-                    }}
-                    onStatusChange={(nextStatus) => {
-                      void handleSaveChecklistItem(item, nextStatus);
-                    }}
-                  />
+                  <section className="checklist-group" key={rule.id}>
+                    <h3>{rule.label}</h3>
+                    <ul className="checklist-mini">
+                      {ruleItems.map((item) => {
+                        const currentDraft = itemEvidenceDrafts[item.id] ?? {
+                          notes: "",
+                          referenceUrl: "",
+                        };
+                        const hasUnsavedEvidenceDraft =
+                          normalizeEvidenceDraft(currentDraft.notes).length > 0 ||
+                          normalizeEvidenceDraft(currentDraft.referenceUrl).length > 0;
+                        const isEditingExistingEvidence =
+                          itemEvidenceEditIds[item.id] !== undefined &&
+                          itemEvidenceEditIds[item.id] !== null;
+
+                        return (
+                          <ChecklistItemRow
+                            evidenceDraft={currentDraft}
+                            hasUnsavedEvidenceDraft={hasUnsavedEvidenceDraft}
+                            isEditingExistingEvidence={isEditingExistingEvidence}
+                            item={item}
+                            key={item.id}
+                            onCancelEdit={() => {
+                              cancelEditingEvidenceEntry(item.id);
+                            }}
+                            onDeleteEvidenceEntry={(entryId) => {
+                              void handleDeleteEvidenceEntry(item, entryId);
+                            }}
+                            onEditEvidenceEntry={(entry) => {
+                              startEditingEvidenceEntry(item.id, entry);
+                            }}
+                            onEvidenceNotesChange={(notes) => {
+                              updateEvidenceDraft(item.id, {
+                                notes,
+                                referenceUrl: currentDraft.referenceUrl,
+                              });
+                            }}
+                            onEvidenceUrlChange={(referenceUrl) => {
+                              updateEvidenceDraft(item.id, {
+                                notes: currentDraft.notes,
+                                referenceUrl,
+                              });
+                            }}
+                            onSaveEvidence={() => {
+                              void handleSaveEvidenceEntry(item);
+                            }}
+                            onStatusChange={(nextStatus) => {
+                              void handleSaveChecklistItem(item, nextStatus);
+                            }}
+                          />
+                        );
+                      })}
+                    </ul>
+                  </section>
                 );
               })}
-            </ResponseBlock>
-          </>
-        ) : (
-          <p className="status-note">{tErrors("assessment.notLoaded")}</p>
-        )}
+            </>
+          )}
 
-        <ResponseBlock title={t("output.history")}>
-          {history.map((item) => (
-            <AssessmentCard item={item} key={item.assessment_id} />
-          ))}
-        </ResponseBlock>
+          {isSavedAssessment ? (
+            <div className="export-bar">
+              <button
+                className="secondary-button"
+                onClick={handleExportReport}
+                type="button"
+              >
+                {t("sidebar.exportReport")}
+              </button>
+              <button
+                className="secondary-button"
+                onClick={() => {
+                  void handleExportAssessment("csv");
+                }}
+                type="button"
+              >
+                {t("sidebar.exportCsv")}
+              </button>
+              <button
+                className="secondary-button"
+                onClick={() => {
+                  void handleExportAssessment("markdown");
+                }}
+                type="button"
+              >
+                {t("sidebar.exportMarkdown")}
+              </button>
+              <button
+                className="secondary-button"
+                onClick={() => {
+                  void handleExportAssessment("pdf");
+                }}
+                type="button"
+              >
+                {t("sidebar.exportPdf")}
+              </button>
+              <p className="status-hint">{t("sidebar.exportHint")}</p>
+            </div>
+          ) : null}
+
+          <ResponseBlock title={t("output.history")}>
+            {history.map((item) => (
+              <AssessmentCard item={item} key={item.assessment_id} />
+            ))}
+          </ResponseBlock>
         </article>
+      </div>
       </div>
     </section>
   );
