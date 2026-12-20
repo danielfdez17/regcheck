@@ -1,71 +1,66 @@
 {
-  "eyebrow": "RegCheck MVP",
-  "hero": {
-    "title": "Convierte las reglas regulatorias en acciones claras.",
-    "description": "El primer modo de dominio GDPR ahora soporta la introducción de perfiles de empresa, recomendaciones basadas en servicios y listas de verificación enfocadas en evidencias."
-  },
-  "badges": {
-    "ariaAvailableMode": "Modo disponible",
-    "domainMode": "Modo de dominio GDPR",
-    "checklistEntities": "Entidades de la lista de verificación",
-    "backendConnected": "Backend conectado",
-    "backendDisconnected": "Backend desconectado"
-  },
+  "eyebrow": "Espacio de cumplimiento",
   "loading": {
-    "backendStatus": "Estado del backend",
+    "backendStatus": "Estado del espacio",
     "connecting": "Conectando...",
-    "fetching": "El frontend está buscando el estado inicial del selector.",
-    "selector": "Cargando el selector de reglas GDPR y generando la primera lista de verificación.",
-    "session": "Restableciendo tu sesión autenticada."
+    "fetching": "Cargando el espacio de evaluaciones.",
+    "selector": "Cargando los controles GDPR de este espacio.",
+    "session": "Restaurando tu sesión."
   },
   "metrics": {
-    "ariaLabel": "Métricas de resumen de evaluación",
-    "selectedRules": {
-      "label": "Reglas seleccionadas",
-      "description": "Controles persistentes basados en perfiles"
-    },
-    "checklistItems": {
-      "label": "Elementos de la lista de verificación",
-      "description": "{{done}} de {{total}} marcados como TERMINADO · elementos listos para la recopilación de evidencias"
-    },
-    "highPriority": {
-      "label": "Alta prioridad",
-      "description": "{{done}} de {{total}} marcados como TERMINADO · controles a abordar primero"
-    },
+    "ariaLabel": "Métricas de resumen de la evaluación",
     "score": {
       "label": "Puntuación de cumplimiento",
-      "description": "Porcentaje de elementos de la lista marcados como TERMINADO"
+      "description": "Porcentaje de controles marcados como hechos"
+    },
+    "openHighPriority": {
+      "label": "Alta prioridad pendiente",
+      "description": "Controles de alta prioridad que aún requieren trabajo"
+    },
+    "checklistItems": {
+      "label": "Controles completados",
+      "description": "{{done}} de {{total}} controles completados"
     },
     "history": {
-      "label": "Historial de evaluaciones",
-      "description": "Capturas persistentes en SQLite"
+      "label": "Evaluaciones guardadas",
+      "description": "Evaluaciones almacenadas en este espacio"
     }
   },
   "dashboard": {
     "ariaLabel": "Panel de evaluaciones",
+    "title": "Panel",
+    "lead": "Revisa la postura de la última evaluación y reabre el trabajo guardado.",
     "backToDashboard": "Volver al panel",
     "actions": {
-      "kicker": "Panel",
-      "title": "Elige en qué trabajar",
-      "description": "Inicia una nueva evaluación o reabre una guardada. Las evaluaciones existentes siguen siendo editables para continuar la recopilación de evidencias en el tiempo.",
-      "newAssessment": "Crear nueva evaluación",
-      "continueLatest": "Continuar la evaluación más reciente",
+      "newAssessment": "Crear evaluación",
+      "continueLatest": "Abrir la más reciente",
       "loadingAssessment": "Cargando evaluación..."
     },
     "history": {
-      "kicker": "Evaluaciones guardadas",
-      "title": "Resúmenes de evaluaciones",
+      "kicker": "Evaluaciones",
+      "title": "Historial de evaluaciones",
       "count": "{{count}} guardadas",
-      "empty": "Aún no hay evaluaciones guardadas. Crea una nueva evaluación para empezar a construir el historial.",
+      "empty": "Aún no hay evaluaciones. Crea una para empezar a seguir controles y evidencias.",
       "noServiceDescription": "No hay descripción del servicio",
-      "summary": "{{done}} de {{total}} elementos terminados · {{rules}} reglas seleccionadas",
-      "openAssessment": "Ver y editar",
-      "unexpectedLoadError": "No se pudo cargar la evaluación."
+      "summary": "{{done}} de {{total}} elementos hechos · {{rules}} controles",
+      "openAssessment": "Abrir",
+      "unexpectedLoadError": "No se pudo cargar la evaluación.",
+      "columns": {
+        "assessment": "Evaluación",
+        "status": "Progreso",
+        "score": "Puntuación",
+        "date": "Actualizada",
+        "action": "Acción"
+      }
     }
   },
+  "editor": {
+    "title": "Evaluación",
+    "lead": "Captura el perfil de la empresa y trabaja la lista de controles y evidencias."
+  },
   "selectorUnavailable": {
-    "kicker": "Selector de reglas por defecto",
-    "title": "Regla no disponible",
-    "message": "El frontend no pudo cargar el selector del backend, por lo que no hay controles de entrada en vivo disponibles aún."
+    "kicker": "Espacio de trabajo",
+    "title": "Controles no disponibles",
+    "message": "No se pudo cargar el catálogo de controles GDPR, así que aún no se pueden iniciar evaluaciones."
   }
 }
