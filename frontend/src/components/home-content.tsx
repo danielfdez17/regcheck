@@ -1,17 +1,19 @@
+import type { ReactNode } from "react";
+
 import { formatDateTime } from "../i18n/format";
 import type {
   AssessmentHistoryItem,
   AssessmentSummary,
 } from "../lib/regcheck-api";
-import {
-  formatChecklistItemsMetricValue,
-  formatHighPriorityMetricValue,
-} from "../lib/assessment-metrics";
+import { formatChecklistItemsMetricValue } from "../lib/assessment-metrics";
 import { useAppTranslation } from "../i18n/hooks/use-app-translation";
 
-type HeroSectionProps = {
-  connected: boolean;
-  errorMessage: string | null;
+type PageHeaderProps = {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  errorMessage?: string | null;
+  actions?: ReactNode;
 };
 
 type DashboardMetricsProps = {
@@ -34,39 +36,39 @@ type AssessmentDashboardProps = {
   onOpenAssessment: (assessmentId: string) => void;
 };
 
-type OverviewSectionProps = {
-  title: string;
-  description: string;
-  connected?: boolean;
-  errorMessage?: string | null;
-};
+function assessmentScore(item: AssessmentHistoryItem): number {
+  return item.total_items === 0
+    ? 0
+    : Math.round((item.done_items / item.total_items) * 100);
+}
 
-function OverviewSection({
+function assessmentStatusClass(item: AssessmentHistoryItem): string {
+  if (item.total_items > 0 && item.done_items === item.total_items) {
+    return "status-badge status-badge-done";
+  }
+  if (item.done_items > 0) {
+    return "status-badge status-badge-in-progress";
+  }
+  return "status-badge status-badge-pending";
+}
+
+export function PageHeader({
+  eyebrow,
   title,
-  description,
-  connected,
+  lead,
   errorMessage,
-}: Readonly<OverviewSectionProps>) {
-  const { t } = useAppTranslation("home");
-
+  actions,
+}: Readonly<PageHeaderProps>) {
   return (
-    <section className="hero hero-overview" id="overview">
-      <div>
-        <p className="eyebrow">{t("eyebrow")}</p>
+    <header className="page-header">
+      <div className="page-header-copy">
+        {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
         <h1>{title}</h1>
-        <p className="lead">{description}</p>
-        {connected === undefined ? null : (
-          <div className="badge-row" aria-label={t("badges.ariaAvailableMode")}>
-            <span className="badge">{t("badges.domainMode")}</span>
-            <span className="badge badge-soft">{t("badges.checklistEntities")}</span>
-            <span className="badge badge-soft">
-              {connected ? t("badges.backendConnected") : t("badges.backendDisconnected")}
-            </span>
-          </div>
-        )}
+        {lead ? <p className="page-header-lead">{lead}</p> : null}
         {errorMessage ? <p className="status-note">{errorMessage}</p> : null}
       </div>
-    </section>
+      {actions ? <div className="page-header-actions">{actions}</div> : null}
+    </header>
   );
 }
 
@@ -75,31 +77,13 @@ export function LoadingOverview({ message }: Readonly<LoadingOverviewProps>) {
 
   return (
     <>
-      <OverviewSection description={message} title={t("hero.title")} />
-      <section className="grid">
-        <article className="panel panel-highlight">
-          <p className="panel-kicker">{t("loading.backendStatus")}</p>
-          <h2>{t("loading.connecting")}</h2>
-          <p>{t("loading.fetching")}</p>
-        </article>
+      <PageHeader title={t("dashboard.title")} lead={message} />
+      <section className="panel">
+        <p className="panel-kicker">{t("loading.backendStatus")}</p>
+        <h2>{t("loading.connecting")}</h2>
+        <p>{t("loading.fetching")}</p>
       </section>
     </>
-  );
-}
-
-export function HeroSection({
-  connected,
-  errorMessage,
-}: Readonly<HeroSectionProps>) {
-  const { t } = useAppTranslation("home");
-
-  return (
-    <OverviewSection
-      connected={connected}
-      description={t("hero.description")}
-      errorMessage={errorMessage}
-      title={t("hero.title")}
-    />
   );
 }
 
@@ -108,13 +92,22 @@ export function DashboardMetrics({
   historyCount,
 }: Readonly<DashboardMetricsProps>) {
   const { t } = useAppTranslation("home");
+  const openHighPriority = Math.max(
+    0,
+    summary.high_priority_items - summary.high_priority_done_items,
+  );
 
   return (
     <section className="metric-grid" aria-label={t("metrics.ariaLabel")}>
       <article className="metric-card metric-card-strong">
-        <p className="metric-label">{t("metrics.selectedRules.label")}</p>
-        <strong>{summary.selected_rule_count}</strong>
-        <span>{t("metrics.selectedRules.description")}</span>
+        <p className="metric-label">{t("metrics.score.label")}</p>
+        <strong>{summary.compliance_score_percent}%</strong>
+        <span>{t("metrics.score.description")}</span>
+      </article>
+      <article className="metric-card">
+        <p className="metric-label">{t("metrics.openHighPriority.label")}</p>
+        <strong>{openHighPriority}</strong>
+        <span>{t("metrics.openHighPriority.description")}</span>
       </article>
       <article className="metric-card">
         <p className="metric-label">{t("metrics.checklistItems.label")}</p>
@@ -125,21 +118,6 @@ export function DashboardMetrics({
             total: summary.total_items,
           })}
         </span>
-      </article>
-      <article className="metric-card">
-        <p className="metric-label">{t("metrics.highPriority.label")}</p>
-        <strong>{formatHighPriorityMetricValue(summary)}</strong>
-        <span>
-          {t("metrics.highPriority.description", {
-            done: summary.high_priority_done_items,
-            total: summary.high_priority_items,
-          })}
-        </span>
-      </article>
-      <article className="metric-card">
-        <p className="metric-label">{t("metrics.score.label")}</p>
-        <strong>{summary.compliance_score_percent}%</strong>
-        <span>{t("metrics.score.description")}</span>
       </article>
       <article className="metric-card">
         <p className="metric-label">{t("metrics.history.label")}</p>
@@ -157,82 +135,81 @@ export function AssessmentDashboard({
   onOpenAssessment,
 }: Readonly<AssessmentDashboardProps>) {
   const { t } = useAppTranslation("home");
-  const latestAssessment = assessments[0];
 
   return (
-    <section className="dashboard-grid" aria-label={t("dashboard.ariaLabel")}>
-      <article className="panel panel-highlight dashboard-action-card">
-        <p className="panel-kicker">{t("dashboard.actions.kicker")}</p>
-        <h2>{t("dashboard.actions.title")}</h2>
-        <p className="panel-copy">{t("dashboard.actions.description")}</p>
-        <button
-          className="primary-button"
-          onClick={onCreateAssessment}
-          type="button"
-        >
-          {t("dashboard.actions.newAssessment")}
-        </button>
-        <button
-          className="secondary-button"
-          disabled={latestAssessment === undefined || isLoadingAssessment}
-          onClick={() => {
-            if (latestAssessment !== undefined) {
-              onOpenAssessment(latestAssessment.assessment_id);
-            }
-          }}
-          type="button"
-        >
-          {isLoadingAssessment
-            ? t("dashboard.actions.loadingAssessment")
-            : t("dashboard.actions.continueLatest")}
-        </button>
-      </article>
-
+    <section className="dashboard-layout" aria-label={t("dashboard.ariaLabel")}>
       <article className="panel dashboard-history-card">
         <div className="dashboard-section-header">
           <div>
             <p className="panel-kicker">{t("dashboard.history.kicker")}</p>
             <h2>{t("dashboard.history.title")}</h2>
           </div>
-          <span className="badge badge-soft">
+          <span className="status-badge status-badge-pending">
             {t("dashboard.history.count", { count: assessments.length })}
           </span>
         </div>
 
         {assessments.length === 0 ? (
-          <p className="status-hint">{t("dashboard.history.empty")}</p>
+          <div className="empty-state">
+            <p>{t("dashboard.history.empty")}</p>
+            <button
+              className="primary-button"
+              onClick={onCreateAssessment}
+              type="button"
+            >
+              {t("dashboard.actions.newAssessment")}
+            </button>
+          </div>
         ) : (
-          <ul className="assessment-dashboard-list">
-            {assessments.map((assessment) => (
-              <li key={assessment.assessment_id}>
-                <div className="assessment-dashboard-card-copy">
-                  <strong>{assessment.company_type}</strong>
-                  <span>{formatDateTime(assessment.created_at)}</span>
-                  <p>
-                    {assessment.service_description ||
-                      t("dashboard.history.noServiceDescription")}
-                  </p>
-                  <span>
-                    {t("dashboard.history.summary", {
-                      done: assessment.done_items,
-                      total: assessment.total_items,
-                      rules: assessment.selected_rule_count,
-                    })}
-                  </span>
-                </div>
-                <button
-                  className="secondary-button assessment-dashboard-open"
-                  disabled={isLoadingAssessment}
-                  onClick={() => {
-                    onOpenAssessment(assessment.assessment_id);
-                  }}
-                  type="button"
-                >
-                  {t("dashboard.history.openAssessment")}
-                </button>
-              </li>
-            ))}
-          </ul>
+          <div className="assessment-table-wrap">
+            <table className="assessment-table">
+              <thead>
+                <tr>
+                  <th>{t("dashboard.history.columns.assessment")}</th>
+                  <th>{t("dashboard.history.columns.status")}</th>
+                  <th>{t("dashboard.history.columns.score")}</th>
+                  <th>{t("dashboard.history.columns.date")}</th>
+                  <th>{t("dashboard.history.columns.action")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {assessments.map((assessment) => (
+                  <tr key={assessment.assessment_id}>
+                    <td>
+                      <strong>{assessment.company_type}</strong>
+                      <p>
+                        {assessment.service_description ||
+                          t("dashboard.history.noServiceDescription")}
+                      </p>
+                    </td>
+                    <td>
+                      <span className={assessmentStatusClass(assessment)}>
+                        {t("dashboard.history.summary", {
+                          done: assessment.done_items,
+                          total: assessment.total_items,
+                          rules: assessment.selected_rule_count,
+                        })}
+                      </span>
+                    </td>
+                    <td className="assessment-score">{assessmentScore(assessment)}%</td>
+                    <td>{formatDateTime(assessment.created_at)}</td>
+                    <td>
+                      <button
+                        className="secondary-button assessment-open"
+                        disabled={isLoadingAssessment}
+                        onClick={() => {
+                          onOpenAssessment(assessment.assessment_id);
+                        }}
+                        type="button"
+                      >
+                        {t("dashboard.history.openAssessment")}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </article>
     </section>
@@ -245,12 +222,10 @@ export function SelectorUnavailable({
   const { t } = useAppTranslation("home");
 
   return (
-    <section className="grid">
-      <article className="panel panel-highlight">
-        <p className="panel-kicker">{t("selectorUnavailable.kicker")}</p>
-        <h2>{t("selectorUnavailable.title")}</h2>
-        <p>{message}</p>
-      </article>
+    <section className="panel">
+      <p className="panel-kicker">{t("selectorUnavailable.kicker")}</p>
+      <h2>{t("selectorUnavailable.title")}</h2>
+      <p>{message}</p>
     </section>
   );
 }
