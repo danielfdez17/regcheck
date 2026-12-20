@@ -1,28 +1,28 @@
 {
   "backend": {
-    "noRules": "Backend is reachable but no GDPR rules are configured.",
-    "unexpectedConnection": "Unexpected error while connecting to backend."
+    "noRules": "The control catalog is available, but no GDPR rules are configured.",
+    "unexpectedConnection": "The workspace could not reach the assessment service."
   },
   "assessment": {
-    "unexpectedGenerate": "Unexpected error while generating the assessment.",
-    "saveBeforeEdit": "Generate and save an assessment before editing checklist items.",
-    "unexpectedUpdate": "Unexpected error while updating checklist item.",
+    "unexpectedGenerate": "The assessment could not be generated.",
+    "saveBeforeEdit": "Save the assessment before editing checklist items.",
+    "unexpectedUpdate": "The checklist item could not be updated.",
     "addEvidenceBeforeSave": "Add notes or an evidence URL before saving.",
-    "unexpectedEvidenceSave": "Unexpected error while saving evidence metadata.",
-    "unexpectedEvidenceDelete": "Unexpected error while deleting evidence metadata.",
+    "unexpectedEvidenceSave": "The evidence could not be saved.",
+    "unexpectedEvidenceDelete": "The evidence could not be deleted.",
     "savedAt": "Assessment saved at {{generatedAt}} ({{count}} items).",
     "updatedItem": "Updated checklist item \"{{title}}\".",
     "evidenceUpdated": "Evidence entry updated.",
     "evidenceSaved": "Evidence entry saved.",
     "evidenceDeleted": "Evidence entry deleted.",
     "notLoaded": "No assessment has been loaded yet.",
-    "saveBeforeExport": "Generate and save an assessment before exporting CSV, Markdown, or PDF."
+    "saveBeforeExport": "Save the assessment before exporting CSV, Markdown, or PDF."
   },
   "report": {
-    "exported": "Report exported as HTML. Open it in the browser and print to PDF if needed.",
+    "exported": "HTML report exported. Open it in the browser and print to PDF if needed.",
     "exportedCsv": "Assessment exported as CSV.",
     "exportedMarkdown": "Assessment exported as Markdown.",
     "exportedPdf": "Assessment exported as PDF.",
-    "unexpectedExport": "Unexpected error while exporting the assessment."
+    "unexpectedExport": "The assessment could not be exported."
   }
 }
