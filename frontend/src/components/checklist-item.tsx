@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 import {
   ChecklistStatusSelect,
   PriorityBadge,
@@ -44,6 +46,15 @@ export function ChecklistItem({
 }: Readonly<ChecklistItemProps>) {
   const { t } = useAppTranslation("playground");
   const { t: tCommon } = useAppTranslation("common");
+  const [isEvidenceFormOpen, setIsEvidenceFormOpen] = useState(
+    isEditingExistingEvidence || hasUnsavedEvidenceDraft,
+  );
+
+  useEffect(() => {
+    if (isEditingExistingEvidence || hasUnsavedEvidenceDraft) {
+      setIsEvidenceFormOpen(true);
+    }
+  }, [hasUnsavedEvidenceDraft, isEditingExistingEvidence]);
 
   return (
     <li className="checklist-item">
@@ -54,36 +65,55 @@ export function ChecklistItem({
       {hasUnsavedEvidenceDraft ? (
         <span className="status-note">{t("checklist.unsavedDraft")}</span>
       ) : null}
-      <ChecklistStatusSelect onChange={onStatusChange} value={item.status} />
-      <span>{item.concrete_action}</span>
-      <span>{item.evidence_request}</span>
-      <textarea
-        className="rule-checkbox"
-        onChange={(event) => {
-          onEvidenceNotesChange(event.target.value);
-        }}
-        placeholder={t("checklist.evidenceNotesPlaceholder")}
-        rows={2}
-        value={evidenceDraft.notes}
-      />
-      <input
-        className="rule-checkbox"
-        onChange={(event) => {
-          onEvidenceUrlChange(event.target.value);
-        }}
-        placeholder={t("checklist.evidenceUrlPlaceholder")}
-        type="url"
-        value={evidenceDraft.referenceUrl}
-      />
-      <button className="secondary-button" onClick={onSaveEvidence} type="button">
-        {isEditingExistingEvidence
-          ? t("checklist.updateEvidence")
-          : t("checklist.saveEvidence")}
-      </button>
-      {isEditingExistingEvidence ? (
-        <button className="secondary-button" onClick={onCancelEdit} type="button">
-          {tCommon("actions.cancelEdit")}
+      <div className="checklist-item-meta">
+        <ChecklistStatusSelect onChange={onStatusChange} value={item.status} />
+      </div>
+      <p className="checklist-item-copy">{item.concrete_action}</p>
+      <p className="checklist-item-copy">{item.evidence_request}</p>
+      <div className="checklist-item-actions">
+        <button
+          className="secondary-button"
+          onClick={() => {
+            setIsEvidenceFormOpen((current) => !current);
+          }}
+          type="button"
+        >
+          {isEvidenceFormOpen
+            ? t("checklist.hideEvidence")
+            : t("checklist.addEvidence")}
         </button>
+      </div>
+      {isEvidenceFormOpen ? (
+        <div className="evidence-form">
+          <textarea
+            className="rule-checkbox"
+            onChange={(event) => {
+              onEvidenceNotesChange(event.target.value);
+            }}
+            placeholder={t("checklist.evidenceNotesPlaceholder")}
+            rows={2}
+            value={evidenceDraft.notes}
+          />
+          <input
+            className="rule-checkbox"
+            onChange={(event) => {
+              onEvidenceUrlChange(event.target.value);
+            }}
+            placeholder={t("checklist.evidenceUrlPlaceholder")}
+            type="url"
+            value={evidenceDraft.referenceUrl}
+          />
+          <button className="secondary-button" onClick={onSaveEvidence} type="button">
+            {isEditingExistingEvidence
+              ? t("checklist.updateEvidence")
+              : t("checklist.saveEvidence")}
+          </button>
+          {isEditingExistingEvidence ? (
+            <button className="secondary-button" onClick={onCancelEdit} type="button">
+              {tCommon("actions.cancelEdit")}
+            </button>
+          ) : null}
+        </div>
       ) : null}
       {item.evidence_entries.length > 0 ? (
         <div className="saved-evidence-list">
