@@ -4,13 +4,13 @@
     "tagline": "Espacio de trabajo de cumplimiento GDPR"
   },
   "nav": {
-    "overview": "Resumen",
-    "playground": "Playground",
+    "dashboard": "Panel",
+    "assessments": "Evaluaciones",
     "ariaPrimary": "Primario"
   },
   "footer": {
-    "version": "RegCheck v1",
-    "description": "Evaluaciones GDPR con ámbito de tenant y listas de verificación enfocadas en evidencias."
+    "version": "RegCheck",
+    "description": "Espacio de trabajo para evaluaciones GDPR, controles y evidencias."
   },
   "theme": {
     "legend": "Modo de tema",
@@ -25,8 +25,8 @@
   },
   "actions": {
     "logout": "Cerrar sesión",
-    "close": "Close",
-    "open": "Open",
+    "close": "Cerrar",
+    "open": "Abrir",
     "edit": "Editar",
     "delete": "Eliminar",
     "cancelEdit": "Cancelar edición"
