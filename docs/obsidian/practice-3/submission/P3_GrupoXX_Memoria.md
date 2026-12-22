@@ -3,39 +3,67 @@
 **Producto:** RegCheck — *Rules to actionable list translator*  
 **Grupo:** XX (pendiente de confirmar en el campus)  
 **Integrante:** Daniel Fernández  
-**Fecha:** 19 de diciembre de 2026  
+**Fecha:** 22 de diciembre de 2026  
 **Modalidad:** entrega individual tardía de recuperación  
 **Repositorio frontend:** https://github.com/danielfdez17/regcheck  
 **Repositorio API:** https://github.com/danielfdez17/regcheck-backend  
+**Etiqueta de entrega:** `v1.0-practica3` en ambos repositorios  
+**Aplicación desplegada:** https://regcheck-production.up.railway.app/  
+**API desplegada:** https://regcheck-backend-production.up.railway.app/  
 **Vídeo:** pendiente de grabación y publicación (el enlace se añadirá en esta portada antes del envío)
 
-La fecha oficial de la Práctica 3 era el 16 de octubre de 2026. Esta memoria documenta el producto cerrado el 19 de diciembre de 2026. La aceptación de una entrega fuera de plazo debe confirmarse con el profesorado antes de grabar el vídeo y enviar el campus.
+La fecha oficial de la Práctica 3 era el 16 de octubre de 2026. Esta memoria documenta el producto etiquetado el 22 de diciembre de 2026. La aceptación de una entrega fuera de plazo debe confirmarse con el profesorado antes de grabar el vídeo y enviar el campus.
+
+Comprobación de enlaces el 22-12-2026: los dos repositorios GitHub son públicos y la etiqueta `v1.0-practica3` apunta al commit de `main` de cada repo. La URL del frontend responde HTTP 200. La API pública y el proxy `/api` del frontend responden HTTP 502. El enunciado no obliga a un despliegue en internet; la demostración de referencia sigue siendo local o con Docker mientras la API pública no responda.
 
 ---
 
 ## Índice
 
 1. Portada  
+   1.1 Enlaces de la entrega  
+   1.2 Qué no cierra esta memoria  
 2. Resumen ejecutivo  
 3. Punto de partida  
 4. Requisitos  
 5. Arquitectura y decisiones técnicas  
+   5.11 Despliegue público en Railway  
 6. Funcionalidades implementadas  
 7. Seguridad del producto  
 8. Pruebas y evidencias  
+   8.6 Comprobación de enlaces del 22-12-2026  
 9. Matriz de trazabilidad  
 10. Limitaciones y trabajo futuro  
 11. Reparto del trabajo  
 12. Uso de herramientas de IA  
-13. Anexos  
+13. Anexos
 
 ---
 
 ## 1. Portada
 
-Los datos de portada figuran al inicio de este documento: producto, grupo, integrante, fecha, repositorios y vídeo. El número de grupo y el enlace del vídeo se completarán cuando el campus publique el primero y exista la grabación.
+Los datos de portada figuran al inicio de este documento: producto, grupo, integrante, fecha, repositorios, etiqueta, URLs desplegadas y vídeo. El número de grupo y el enlace del vídeo se completarán cuando el campus publique el primero y exista la grabación.
 
 Esta entrega es individual. El enunciado habla de grupos porque esa es la norma de la asignatura; el trabajo de la Práctica 1 ya fue individual.
+
+### 1.1 Enlaces de la entrega
+
+El campus pide el PDF y, en la portada y en el comentario, el enlace al vídeo y al repositorio. Como el producto está partido en dos repos y hay un despliegue publicado, se incluyen todos.
+
+| Recurso | URL | Estado el 22-12-2026 |
+|---------|-----|----------------------|
+| Frontend GitHub | https://github.com/danielfdez17/regcheck | Público; `main` y tag `v1.0-practica3` en `3f72071` |
+| API GitHub | https://github.com/danielfdez17/regcheck-backend | Público; `main` y tag `v1.0-practica3` en `4b6eab0` |
+| Aplicación | https://regcheck-production.up.railway.app/ | HTTP 200; carga la SPA |
+| API | https://regcheck-backend-production.up.railway.app/api/v1/health | HTTP 502 |
+| Proxy de la SPA | https://regcheck-production.up.railway.app/api/v1/health | HTTP 502 |
+| Vídeo | Pendiente | No se puede comprobar hasta la subida |
+
+Los repositorios se abrieron sin sesión de GitHub. Al ser públicos no hace falta invitar al profesorado. El vídeo sigue siendo un entregable obligatorio: sin él la práctica no puede aprobarse.
+
+### 1.2 Qué no cierra esta memoria
+
+Quedan fuera del código y de esta revisión: el número de grupo, la confirmación de entrega tardía, la grabación de al menos 10 minutos y el envío al campus. Esos huecos están marcados en la lista de entrega.
 
 ## 2. Resumen ejecutivo
 
@@ -45,11 +73,9 @@ El destinatario es una organización que trata datos personales y no tiene un eq
 
 El producto se entrega como dos repositorios GitHub: una SPA React + Vite y una API FastAPI con persistencia SQLite en desarrollo y PostgreSQL en Docker. Un tercero puede instalarlo siguiendo el README, con contenedores o en local, y entrar con la cuenta demo documentada.
 
-Estado de la entrega: los requisitos funcionales reconstruidos de la Práctica 1 están implementados y demostrados en local. El despliegue público de Railway ya no responde; la demostración prevista es local o con Docker, opción admitida por el enunciado de la Práctica 3. Quedan pendientes de acción humana la grabación del vídeo de al menos 10 minutos, el etiquetado `v1.0-practica3` tras el commit, y el envío al campus.
+Estado de la entrega: los requisitos funcionales reconstruidos de la Práctica 1 están implementados y demostrados en local. Los repositorios están publicados y etiquetados `v1.0-practica3`. El frontend de Railway responde; la API pública devolvía 502 el 22-12-2026, así que el flujo completo autenticado no puede demostrarse todavía en esa URL. La demostración de referencia es local o con Docker, opción admitida por el enunciado. Quedan pendientes de acción humana la grabación del vídeo de al menos 10 minutos y el envío al campus.
 
-RegCheck no sustituye el asesoramiento jurídico. El resultado es informativo y debe contrastarse con un DPO o asesor cualificado.
-
-El valor para el usuario no está en un informe genérico, sino en un ciclo corto: describir el contexto, ver qué controles aplican, ejecutar la checklist, guardar la prueba y exportarla. Ese ciclo es el criterio de producto funcional de la Práctica 3: instalar, completar el flujo y demostrar cada requisito.
+RegCheck no sustituye el asesoramiento jurídico. El resultado es informativo y debe contrastarse con un DPO o asesor cualificado. El criterio de producto funcional de la Práctica 3 es instalar, completar el flujo y demostrar cada requisito.
 
 ---
 
@@ -153,9 +179,9 @@ Versión original: preguntas de seguimiento según contexto. En mayo las respues
 Versión nueva: cada respuesta vive en campos del perfil (`development_lifecycle_notes`, `cloud_provider`, `cyber_monitoring_notes`, `physical_control_notes`, `vpn_mfa_enabled`) y reaparece al reabrir la evaluación.
 
 **RNF-03 — despliegue**  
-Versión original: Hetzner. En mayo se usó Railway. En diciembre de 2026 las URLs de Railway responden 404.  
-Versión nueva: la demostración y la instalación de referencia son locales o con Docker.  
-Justificación: el enunciado de la Práctica 3 no obliga a un despliegue en internet. Restaurar un host público queda como trabajo futuro.
+Versión original: Hetzner. En mayo se usó Railway. El 19-12-2026 esas URLs respondían 404.  
+Versión nueva: la instalación y la demostración de referencia son locales o con Docker. Además se publican las URLs de Railway: frontend `https://regcheck-production.up.railway.app/` y API `https://regcheck-backend-production.up.railway.app/`.  
+Justificación: el enunciado de la Práctica 3 no obliga a un despliegue en internet. El 22-12-2026 el frontend respondía 200 y la API 502, de modo que la URL pública todavía no sostiene el flujo autenticado completo. Hetzner no se completó.
 
 **Scoring**  
 La planificación de la Práctica 1 mencionaba una lógica de autoevaluación. No había un modelo formal. Practice 3 añade una puntuación simple: porcentaje de ítems en estado `done`. No se presenta como un score de madurez ponderado.
@@ -164,7 +190,7 @@ La planificación de la Práctica 1 mencionaba una lógica de autoevaluación. N
 
 | ID | Comportamiento que se puede demostrar hoy |
 |----|-------------------------------------------|
-| RF-01 | El panel autenticado muestra reglas, ítems, prioridad alta, puntuación e historial de la última evaluación persistida. |
+| RF-01 | El panel autenticado muestra puntuación, prioridad alta pendiente, controles hechos/totales e historial de la última evaluación persistida. |
 | RF-02 | Un usuario nuevo puede registrarse; el demo entra con correo y contraseña; un login inválido no abre el panel. |
 | RF-03 | El editor recoge tipo, departamentos, servicio, GDPR, cloud, edificios y VPN. ISO 27001 no se ofrece. |
 | RF-04 | El perfil de la demo recomienda datos personales, DevSecOps, cloud y monitorización/IR. |
@@ -175,12 +201,12 @@ La planificación de la Práctica 1 mencionaba una lógica de autoevaluación. N
 | RF-09 | Notas y URL quedan asociadas al ítem. |
 | RF-10 | Se descargan CSV, Markdown y PDF de una evaluación guardada. |
 | RNF-01 | El README describe clones, `.env`, Compose o `make dev`, puertos y demo. |
-| RNF-02 | Hay historial, licencia MIT, `.gitignore` y `.env.example`. Falta aplicar el tag tras el commit. |
-| RNF-03 | La demo de referencia es local/Docker. No hay URL pública viva. |
+| RNF-02 | Hay historial, licencia MIT, `.gitignore`, `.env.example` y la etiqueta `v1.0-practica3` en ambos repos. |
+| RNF-03 | La demo de referencia es local/Docker. El frontend público responde; la API pública devolvía 502 el 22-12-2026. |
 | RNF-04 | Auth, aislamiento, validación, rate limit, secreto de producción y cabeceras. |
 | RNF-05 | La cáscara de la UI cambia entre inglés y español. |
 | RNF-06 | Hay Docker por servicio y un Compose de stack completo. |
-| RNF-07 | Existe esta memoria y el informe de mayo. El vídeo sigue pendiente. |
+| RNF-07 | Existe esta memoria, capturas actualizadas el 22-12-2026 y el informe de mayo. El vídeo sigue pendiente. |
 | RNF-08 | El roadmap de la Práctica 2 está en el informe de mayo, sección 24. |
 
 ### 4.4 Clasificación final
@@ -189,10 +215,10 @@ La planificación de la Práctica 1 mencionaba una lógica de autoevaluación. N
 |----|----------------|
 | RF-01 … RF-10 | Cumplido |
 | RNF-01, RNF-02, RNF-04, RNF-05, RNF-06, RNF-08 | Cumplido |
-| RNF-03 | Modificado: demo local/Docker |
-| RNF-07 | Parcial hasta vídeo, tags y envío |
+| RNF-03 | Modificado: demo local/Docker; URLs Railway publicadas, API pública aún no operativa |
+| RNF-07 | Parcial hasta vídeo y envío |
 
-RNF-02 queda cumplido en contenido de repositorio; la etiqueta `v1.0-practica3` se aplicará sobre el commit de entrega cuando se haga el commit.
+RNF-02 queda cumplido: la etiqueta `v1.0-practica3` está publicada en ambos repositorios.
 
 ---
 
@@ -237,6 +263,7 @@ El frontend vive en `regcheck`. La API vive en `regcheck-backend`. Ambos se clon
 4. **El motor sigue siendo determinista.** No se añadió un asistente LLM. Un extra no compensaría requisitos originales abiertos.
 5. **Las reglas recomendadas se fusionan con las seleccionadas** en el backend. Tras guardar, la UI sincroniza las reglas persistidas para no mostrar solo la selección previa.
 6. **El panel lee el historial persistido** cuando no se está editando, para que las métricas coincidan con la última evaluación guardada.
+7. **La interfaz se rehízo como espacio GRC** el 20-12-2026: navegación Panel/Evaluaciones, login partido, tabla de historial y editor en dos columnas. No añade requisitos nuevos; mejora la lectura del producto entregado.
 
 ### 5.4 Cambios respecto a mayo de 2026
 
@@ -248,8 +275,9 @@ El frontend vive en `regcheck`. La API vive en `regcheck-backend`. Ambos se clon
 | Scoring | done/total | Porcentaje de cumplimiento |
 | Instalación | Dos READMEs incompletos | README, demo y Compose fullstack |
 | Seguridad | bcrypt/JWT/aislamiento | + rate limit, secreto de producción, cabeceras |
-| Pruebas | Sin pytest | 12 tests de API mapeados a requisitos |
-| Despliegue | Railway | Local/Docker; Railway 404 |
+| Pruebas | Sin pytest | 15 tests de API mapeados a requisitos |
+| Interfaz | MVP con copy Playground/SQLite | Espacio GRC, Panel/Evaluaciones |
+| Despliegue | Railway | Local/Docker de referencia; frontend Railway 200; API Railway 502 el 22-12-2026 |
 
 ### 5.5 Flujo principal de una evaluación
 
@@ -304,7 +332,7 @@ Reglas visibles actuales:
 
 ### 5.8 Estructura del frontend
 
-La SPA se organiza en autenticación, shell, panel, playground y cliente API. El playground mantiene el perfil en estado local, construye la vista previa y solo persiste al pulsar generar. Tras guardar, adopta las reglas que devolvió el backend. El panel no monta el editor: lee el historial y abre una evaluación concreta.
+La SPA se organiza en autenticación, shell, panel, editor de evaluaciones y cliente API. El editor mantiene el perfil en estado local, construye la vista previa y solo persiste al guardar. Tras guardar, adopta las reglas que devolvió el backend. El panel no monta el editor: lee el historial y abre una evaluación concreta.
 
 ### 5.9 Estructura del backend
 
@@ -316,6 +344,33 @@ Hay tenants, usuarios y evaluaciones. Cada evaluación guarda el perfil JSON, la
 
 El catálogo RGPD se siembra al arrancar: modos de dominio, reglas e ítems plantilla. El contenido de la checklist permanece en inglés; la UI sí está traducida.
 
+### 5.11 Despliegue público en Railway
+
+Hay dos servicios Railway, uno por repositorio. El frontend se construye con `frontend/Dockerfile`: Node genera la SPA y nginx sirve los estáticos en el puerto del contenedor. Las llamadas del navegador van a `/api` en el mismo origen; nginx reenvía a la API. Así la CSP puede mantener `connect-src 'self'`.
+
+La API se construye con `backend/Dockerfile`. En Railway recibe `DATABASE_URL` o `DATABASE_PRIVATE_URL` de PostgreSQL. El código reescribe `postgres://` y `postgresql://` a `postgresql+psycopg://`, porque la dependencia instalada es psycopg v3 y no psycopg2. El proceso escucha en `PORT`.
+
+```text
+Usuario
+  -> https://regcheck-production.up.railway.app/          (nginx + SPA)
+       -> /api/*  proxy
+            -> API FastAPI en Railway
+                 -> PostgreSQL gestionado
+```
+
+El 22-12-2026 el servicio frontend estaba en el commit etiquetado y respondía. El servicio de API también figuraba desplegado sobre `4b6eab0`, pero `/api/v1/health` devolvía 502 tanto en el host de la API como a través del proxy. Mientras eso no se corrija, un evaluador no puede completar login ni checklist en la URL pública. La misma etiqueta, clonada y arrancada con `make up-fullstack`, sí permite el flujo completo.
+
+Variables mínimas del despliegue público:
+
+| Servicio | Variable | Uso |
+|----------|----------|-----|
+| API | `DATABASE_URL` | Postgres de Railway |
+| API | `REGCHECK_JWT_SECRET_KEY` | Secreto distinto del valor de ejemplo |
+| API | `REGCHECK_ENVIRONMENT` | `production` para rechazar el secreto por defecto |
+| API | `REGCHECK_FRONTEND_ORIGIN` | `https://regcheck-production.up.railway.app` |
+| API | `REGCHECK_SEED_DEMO_USER` | `true` solo mientras dure la evaluación académica |
+| Frontend | `REGCHECK_API_BASE_URL` | URL interna o pública de la API para el proxy nginx |
+
 ---
 
 ## 6. Funcionalidades implementadas
@@ -324,21 +379,21 @@ El catálogo RGPD se siembra al arrancar: modos de dominio, reglas e ítems plan
 
 El usuario se registra con nombre, empresa, correo y contraseña. La política exige 12–128 caracteres, mayúscula, minúscula, dígito y símbolo, sin espacios. El login devuelve un JWT. Unas credenciales incorrectas muestran `Invalid email or password.`
 
-![Figura 4. Pantalla de inicio de sesión en español. Requisito RF-02 y RNF-05.](../screenshots/fig-04-login.png)
+![Figura 4. Pantalla de inicio de sesión en español, con el espacio de producto a la izquierda y el formulario a la derecha. Requisitos RF-02 y RNF-05. Captura local del 22-12-2026.](../screenshots/fig-04-login.png)
 
-![Figura 5. Login inválido: el sistema muestra un error y no entra al panel. Requisito RF-02.](../screenshots/fig-05-invalid-login.png)
+![Figura 5. Login inválido: el sistema muestra `Invalid email or password.` y no entra al panel. Requisito RF-02. Captura local del 22-12-2026.](../screenshots/fig-05-invalid-login.png)
 
 ### 6.2 Panel (RF-01)
 
-Tras autenticarse, el panel muestra reglas seleccionadas, ítems hechos/totales, prioridad alta, puntuación de cumplimiento e historial. Las cifras salen de la última evaluación persistida.
+Tras autenticarse, el panel muestra puntuación de cumplimiento, prioridad alta pendiente, controles hechos/totales e historial. Las cifras salen de la última evaluación persistida.
 
-![Figura 1. Panel en español con métricas persistidas: 4 reglas, 1/11, puntuación 9 %. Requisitos RF-01 y RF-07.](../screenshots/fig-01-dashboard-es.png)
+![Figura 1. Panel en español con métricas persistidas: puntuación 18 %, 6 controles de alta prioridad pendientes, 2/11 hechos y 1 evaluación guardada. Requisitos RF-01 y RF-07. Captura local del 22-12-2026.](../screenshots/fig-01-dashboard-es.png)
 
 ### 6.3 Perfil y seguimiento (RF-03, RF-06)
 
 El editor recoge tipo de empresa, servicio, departamentos, frameworks, cloud, edificios y VPN. Según el contexto aparecen preguntas de seguimiento. En la demo: desarrollo → notas de ciclo de vida; cloud → proveedor; servicio SOC → notas de monitorización. ISO 27001 no aparece en frameworks ni en reglas.
 
-![Figura 2. Perfil reabierto con seguimiento persistido (Threat modeling in CI, AWS, SIEM). Requisitos RF-03, RF-04 y RF-06.](../screenshots/fig-02-profile-followups.png)
+![Figura 2. Evaluación reabierta: cloud activo y preguntas de seguimiento persistidas (`Threat modeling in CI`, `SIEM with 24/7 on-call`). El proveedor de cloud persistido es `AWS`. Requisitos RF-03, RF-04 y RF-06. Captura local del 22-12-2026.](../screenshots/fig-02-profile-followups.png)
 
 ### 6.4 Recomendación y checklist (RF-04, RF-05)
 
@@ -365,9 +420,9 @@ Si el usuario intenta editar un ítem sobre una vista previa no guardada, la UI 
 
 ### 6.5 Historial, estado y evidencias (RF-07, RF-08, RF-09)
 
-Guardar crea o actualiza una instantánea. El usuario puede reabrirla desde el panel. Cada ítem cambia de estado y admite notas o URL de evidencia. En la demo se marcó «Document processing activities» como hecho y se guardó la nota «RoPA stored in compliance drive». Al reabrir, el estado y la evidencia siguen ahí.
+Guardar crea o actualiza una instantánea. El usuario puede reabrirla desde el panel. Cada ítem cambia de estado y admite notas o URL de evidencia. En la demo persistida, «Document processing activities» está en hecho con la nota «RoPA stored in compliance drive», y «Publish a privacy policy» también está hecho. Al reabrir, el estado y la evidencia siguen ahí.
 
-![Figura 6. Ítem en DONE con metadatos de evidencia guardados. Requisitos RF-08 y RF-09.](../screenshots/fig-06-checklist-status-evidence.png)
+![Figura 6. Controles en HECHO con metadatos de evidencia guardados. Requisitos RF-08 y RF-09. Captura local del 22-12-2026.](../screenshots/fig-06-checklist-status-evidence.png)
 
 ### 6.6 Exportación (RF-10)
 
@@ -386,11 +441,11 @@ El selector de idioma cambia la cáscara de la UI a español o inglés. Los tít
 5. Generar. Comprobar cuatro reglas recomendadas y once ítems.
 6. Marcar un ítem como hecho y guardar una nota de evidencia.
 7. Exportar PDF.
-8. Volver al panel: métricas 1/11 y puntuación 9 %.
+8. Volver al panel y comprobar que las métricas coinciden con la evaluación persistida.
 9. Reabrir: el seguimiento, el estado y la evidencia siguen presentes.
 10. Cerrar sesión e intentar un login inválido.
 
-Ese recorrido se ejecutó el 19-12-2026 sobre el código local. Las figuras 1, 2, 5 y 6 son capturas de esa sesión.
+El recorrido funcional se ejecutó el 19-12-2026. El 22-12-2026 se recapturaron las figuras sobre la interfaz GRC vigente. En esa recaptura el historial local mostraba 2/11 hechos y puntuación 18 %, porque un segundo control se había marcado como hecho después de la sesión del 19-12. Las figuras 1, 2, 4, 5 y 6 corresponden a esa interfaz actual.
 
 ### 6.9 Errores visibles para el usuario
 
@@ -521,7 +576,7 @@ RegCheck no sube ficheros de evidencia. Solo guarda metadatos y URLs, lo que red
 
 Hay pruebas automatizadas de API (`make test` en el backend) y comprobaciones manuales de UI. El CI del frontend ejecuta typecheck, lint y build. El CI del backend ejecuta compile, pylint y pytest. `pip-audit` y `pnpm audit` se registran; el job de auditoría no bloquea el pipeline si hay CVEs residuales documentados.
 
-El 19-12-2026: `12 passed` en pytest, pylint 10.00/10, typecheck y lint del frontend en verde, build de producción correcto.
+El 19-12-2026: `12 passed` en pytest, pylint 10.00/10, typecheck y lint del frontend en verde, build de producción correcto. El 22-12-2026 el backend pasó `15` tests, incluidos los de URL PostgreSQL de Railway. El frontend `make ci` y el build Docker de producción también pasaron.
 
 ### 8.2 Plan de pruebas
 
@@ -540,15 +595,16 @@ El 19-12-2026: `12 passed` en pytest, pylint 10.00/10, typecheck y lint del fron
 | PR-11 | RNF-04 | Arranque production con secreto por defecto | RuntimeError | Error que nombra `REGCHECK_JWT_SECRET_KEY` | Superada |
 | PR-12 | RNF-04 | 3 logins con límite 2/minuto | 429 en el tercero | 429 | Superada |
 | PR-13 | RNF-04 | Cabeceras de `/health` | `nosniff` y resto | Presentes | Superada |
-| PR-14 | RF-01 | Abrir panel tras login demo | Métricas = última evaluación | 4 reglas, 1/11, 9 % | Superada |
+| PR-14 | RF-01 | Abrir panel tras login demo | Métricas = última evaluación | Recaptura 22-12: 18 %, 2/11, 1 guardada | Superada |
 | PR-15 | RF-06/RF-07 | Reabrir evaluación guardada | Follow-ups y 4 reglas visibles | Persistidos | Superada |
 | PR-16 | RNF-05 | Cambiar idioma a español | UI traducida | Panel y login en ES | Superada |
 | PR-17 | RNF-01 | Leer README y `.env.example` | Pasos, puertos, demo | Documentado | Superada (revisión) |
 | PR-18 | RNF-06 | Revisar `docker-compose.fullstack.yml` | Postgres + API + frontend | Presente | Superada (revisión) |
 | PR-19 | RNF-08 | Informe de mayo §24 | Roadmap presente | Presente | Superada (revisión) |
-| PR-20 | RNF-03 | Abrir URLs Railway de mayo | Servicio accesible o justificado | 404; demo local justificada | Superada con observación |
-| PR-21 | RNF-02 | Comprobar tag `v1.0-practica3` | Tag en ambos repos | Pendiente de commit y tag | Pendiente |
-| PR-22 | RNF-07 | Memoria + vídeo ≥10 min | Entregables completos | Memoria en borrador; vídeo no grabado | Pendiente |
+| PR-20 | RNF-03 | Abrir URLs Railway | Servicio accesible o justificado | Frontend 200; API y `/api` 502 el 22-12-2026; demo local justificada | Superada con observación |
+| PR-21 | RNF-02 | Comprobar tag `v1.0-practica3` | Tag en ambos repos | Tag en frontend `3f72071` y backend `4b6eab0` | Superada |
+| PR-22 | RNF-07 | Memoria + vídeo ≥10 min | Entregables completos | Memoria actualizada; vídeo no grabado | Pendiente |
+| PR-23 | RNF-02 | Abrir repos en ventana no autenticada | Repos públicos legibles | Ambos GitHub públicos | Superada |
 
 ### 8.3 Evidencia de la sesión de UI del 19-12-2026
 
@@ -565,7 +621,8 @@ El 19-12-2026: `12 passed` en pytest, pylint 10.00/10, typecheck y lint del fron
 | Estado | Primer ítem de datos personales pasa a DONE; historial 1 of 11 |
 | Evidencia | Nota persistida y visible al reabrir |
 | PDF | UI «Assessment exported as PDF.»; API `application/pdf` |
-| Panel | 4 reglas, 1/11, 1/8, 9 %, historial 1 |
+| Panel (19-12) | 4 reglas, 1/11, 1/8, 9 %, historial 1 |
+| Panel (22-12, UI GRC) | 18 %, 6 alta prioridad pendiente, 2/11, 1 guardada |
 | Idioma | Panel y login en español |
 | Reabrir | Cuatro reglas, once ítems, follow-ups intactos |
 
@@ -582,10 +639,25 @@ Los tests usan una base SQLite temporal y siembran la cuenta demo. Cubren autent
 
 Durante la verificación de UI se detectó que, tras guardar, el editor seguía mostrando solo la regla marcada a mano aunque la API persistía las recomendadas. También el panel ocultaba métricas fuera del editor. Ambos defectos se corrigieron el mismo día: la UI sincroniza las reglas persistidas y el panel lee el historial. PR-14 y PR-15 se repitieron después del arreglo.
 
-PR-20 no es un fallo del código local: el host público anterior ya no está disponible.  
-PR-21 y PR-22 dependen de acciones posteriores a esta memoria (commit, tag, grabación).
+PR-20 no invalida la demo local: el frontend público carga, pero la API desplegada no respondía el 22-12-2026. El flujo autenticado se demuestra en local o Docker.  
+PR-22 depende de la grabación del vídeo.
 
 No se ejecutó una instalación en una máquina virgen ajena al autor. El README está escrito para ese caso; la comprobación independiente sigue recomendada antes del envío.
+
+### 8.6 Comprobación de enlaces del 22-12-2026
+
+| Paso | Comando o acción | Esperado | Obtenido |
+|------|------------------|----------|----------|
+| Abrir frontend GitHub sin login | Navegador / `gh api repos/danielfdez17/regcheck` | Repo público | `private: false` |
+| Abrir API GitHub sin login | `gh api repos/danielfdez17/regcheck-backend` | Repo público | `private: false` |
+| Resolver la etiqueta frontend | `git rev-parse v1.0-practica3` | Coincide con `main` | `3f72071` |
+| Resolver la etiqueta API | `git rev-parse v1.0-practica3` | Coincide con `main` | `4b6eab0` |
+| GET aplicación | `curl -I https://regcheck-production.up.railway.app/` | 200 y HTML | 200 |
+| GET salud de la API | `curl https://regcheck-backend-production.up.railway.app/api/v1/health` | 200 | 502 `Application failed to respond` |
+| GET salud vía proxy | `curl https://regcheck-production.up.railway.app/api/v1/health` | 200 | 502 |
+| Recorrido autenticado local | Login demo, panel, reabrir, evidencia | Flujo completo | Superado en `localhost:3001` el 22-12-2026 |
+
+Esta comprobación no sustituye el vídeo. Sirve para que la memoria no afirme un despliegue público operativo mientras la API responde 502.
 
 ---
 
@@ -606,8 +678,8 @@ Los minutos de vídeo son los del guion. Deben sustituirse por los de la grabaci
 | RF-09 | Metadatos de evidencia | Cumplido | `EvidenceEntry` en el snapshot | PR-08 | Fig. 6 · Vídeo 07:00 |
 | RF-10 | Export CSV/MD/PDF | Cumplido | `backend/app/gdpr/export.py` | PR-10 | Vídeo 08:30 |
 | RNF-01 | Instalación README | Cumplido | `README.md` de ambos repos | PR-17 | Anexo A |
-| RNF-02 | Higiene GitHub | Cumplido* | README, LICENSE, `.gitignore`, `.env.example` | PR-21 | Repos; *tag pendiente |
-| RNF-03 | Despliegue | Modificado | Local/Docker; Railway 404 | PR-20 | §4.2 y §10 |
+| RNF-02 | Higiene GitHub | Cumplido | README, LICENSE, `.gitignore`, `.env.example`, tag `v1.0-practica3` | PR-21, PR-23 | https://github.com/danielfdez17/regcheck · https://github.com/danielfdez17/regcheck-backend |
+| RNF-03 | Despliegue | Modificado | Local/Docker; URLs Railway publicadas | PR-20 | §4.2, §10 y portada |
 | RNF-04 | Seguridad de producto | Cumplido | auth, `security.py`, validación | PR-04, PR-09, PR-11–13 | §7 · Vídeo 09:40 |
 | RNF-05 | UI EN/ES | Cumplido | `frontend/src/i18n` | PR-16 | Fig. 1 · Vídeo 09:15 |
 | RNF-06 | Docker | Cumplido | Compose por repo + fullstack | PR-18 | Anexo A |
@@ -626,7 +698,8 @@ RNF-03 no se marca como cumplido en su forma original. Se marca como modificado 
 
 ### 10.1 Limitaciones actuales
 
-- No hay URL pública operativa. Railway responde 404; Hetzner no se llegó a completar.
+- Hetzner no se completó. El frontend de Railway responde en https://regcheck-production.up.railway.app/, pero el 22-12-2026 la API `https://regcheck-backend-production.up.railway.app/` y el proxy `/api` devolvían 502. El flujo autenticado público no está operativo.
+- El campo de proveedor cloud de la UI es demasiado estrecho; el valor `AWS` sí persiste.
 - El catálogo de checklist está en inglés aunque la UI sea bilingüe.
 - Las evidencias son metadatos y URLs, no ficheros.
 - El JWT vive en `sessionStorage`.
@@ -637,11 +710,11 @@ RNF-03 no se marca como cumplido en su forma original. Se marca como modificado 
 - Las reglas recomendadas se vuelven a fusionar al guardar; el usuario no puede dejar fuera una regla recomendada.
 - SQLite en desarrollo y Postgres en Docker pueden divergir; Alembic está en dependencias pero el arranque usa `create_all`.
 - El historial de Git es de un solo autor, coherente con un trabajo individual.
-- El vídeo, las etiquetas y el envío al campus no forman parte del código y siguen pendientes.
+- El vídeo y el envío al campus no forman parte del código y siguen pendientes.
 
 ### 10.2 Trabajo futuro
 
-Por orden: restaurar un despliegue HTTPS; migrar JWT a PyJWT y actualizar FastAPI; cookies httpOnly; diario de auditoría; subida de evidencias; roles de tenant; catálogo traducido; módulos NIS2/ENS; asistente LLM. Esas mejoras no se abordaron en Practice 3 para no desplazar requisitos originales.
+Por orden: dejar operativa la API pública de Railway o un VPS HTTPS; ensanchar el campo de proveedor cloud; migrar JWT a PyJWT y actualizar FastAPI; cookies httpOnly; diario de auditoría; subida de evidencias; roles de tenant; catálogo traducido; módulos NIS2/ENS; asistente LLM. Esas mejoras no se abordaron en Practice 3 para no desplazar requisitos originales.
 
 ---
 
@@ -655,8 +728,10 @@ Estimación de horas:
 |---------|---------|-------|
 | Abril–mayo 2026 | Práctica 1 / MVP | 90 |
 | 19 diciembre 2026 | Cierre Practice 3: requisitos, instalación, huecos, seguridad, pruebas, memoria | 14 |
-| Pendiente | Grabación, tags, envío | 4 |
-| **Total estimado** | | **108** |
+| 20 diciembre 2026 | Interfaz GRC | 6 |
+| 22 diciembre 2026 | Arranque Railway, etiquetas y revisión de la memoria | 4 |
+| Pendiente | Grabación, vídeo y envío | 4 |
+| **Total estimado** | | **118** |
 
 Las horas de diciembre incluyen revisión, implementación y redacción asistida por IA. El autor debe poder explicar cualquier parte del producto.
 
@@ -669,6 +744,7 @@ Se usaron asistentes de IA como apoyo, no como autor del trabajo.
 | Herramienta | Uso |
 |-------------|-----|
 | Cursor (agente de código) | Planificar Practice 3, implementar huecos, tests, README, memoria y guion |
+| Cursor / Grok Build | Interfaz GRC, arreglo de arranque Railway, revisión de la memoria y recaptura de evidencias |
 | Otros asistentes | No se declara uso adicional en esta recuperación |
 
 La IA se usó para proponer cambios, generar código y redactar documentación. Las decisiones de alcance (no añadir LLM/DPIA/NIS2 hasta cerrar requisitos, ocultar ISO 27001, demo local, puntuación simple) siguen el enunciado y el informe de mayo. El autor revisó el producto en ejecución, las pruebas y esta memoria.
@@ -719,7 +795,13 @@ cd regcheck-backend && make test && make ci && make audit
 cd regcheck && make ci && make audit
 ```
 
-**Variables principales:** ver `.env.example` de cada repo. En producción: `REGCHECK_ENVIRONMENT=production`, secreto JWT propio, `REGCHECK_SEED_DEMO_USER=false`.
+**Variables principales:** ver `.env.example` de cada repo. En producción: `REGCHECK_ENVIRONMENT=production`, secreto JWT propio, `REGCHECK_SEED_DEMO_USER=false`. Railway inyecta `DATABASE_URL`; la API la reescribe a `postgresql+psycopg://`. El contenedor escucha en `PORT`.
+
+**Despliegue publicado el 22-12-2026:**
+
+- Frontend: https://regcheck-production.up.railway.app/
+- API: https://regcheck-backend-production.up.railway.app/
+- Swagger: https://regcheck-backend-production.up.railway.app/api/docs
 
 ### Anexo B — Credenciales de prueba
 
@@ -749,16 +831,33 @@ La contraseña cumple la política de la aplicación. Es una cuenta de demostrac
 - Enunciado Práctica 3, Evolve Academy, Máster en Ciberseguridad & IA.
 - Enunciado Práctica 1 / `practica_ciberseguridad_IA.pdf`.
 - `docs/obsidian/PROJECT-REPORT.md` (22-05-2026).
-- Repositorios https://github.com/danielfdez17/regcheck y https://github.com/danielfdez17/regcheck-backend.
+- Repositorios https://github.com/danielfdez17/regcheck y https://github.com/danielfdez17/regcheck-backend, etiqueta `v1.0-practica3`.
+- Despliegue: https://regcheck-production.up.railway.app/ y https://regcheck-backend-production.up.railway.app/.
 - Reglamento (UE) 2016/679.
 - Documentación FastAPI, React, OWASP ASVS (como guía de controles, no como certificación).
 
-### Anexo E — Comandos de etiquetado (tras el commit)
+### Anexo E — Etiqueta de entrega
+
+La versión evaluable es la etiqueta `v1.0-practica3`:
+
+| Repositorio | Commit |
+|-------------|--------|
+| `regcheck` | `3f72071` |
+| `regcheck-backend` | `4b6eab0` |
 
 ```bash
-# en cada repositorio, sobre el commit de entrega
-git tag -a v1.0-practica3 -m "Practice 3 delivery"
-git push origin v1.0-practica3
+git fetch --tags
+git checkout v1.0-practica3
 ```
 
-No se ha creado el commit ni la etiqueta en esta sesión porque el commit solo se hace cuando el autor lo pide de forma explícita.
+### Anexo F — Enlaces para el comentario del campus
+
+```text
+Frontend: https://github.com/danielfdez17/regcheck  (tag v1.0-practica3)
+Backend:  https://github.com/danielfdez17/regcheck-backend  (tag v1.0-practica3)
+App:      https://regcheck-production.up.railway.app/
+API:      https://regcheck-backend-production.up.railway.app/
+Vídeo:    pendiente
+```
+
+El 22-12-2026 la aplicación frontend respondía y la API pública devolvía 502. Hasta que la API responda, la demo completa se hace en local o con `make up-fullstack`.
