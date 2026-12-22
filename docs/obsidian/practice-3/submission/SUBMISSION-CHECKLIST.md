@@ -23,15 +23,7 @@ Estado a 22-12-2026. Completar las casillas humanas antes de enviar.
 - [x] Matriz de trazabilidad con todos los RF/RNF.
 - [x] Declaración de uso de IA.
 - [ ] Sustituir `XX` por el número de grupo.
-- [ ] Añadir enlace al vídeo en la portada.
-- [ ] Actualizar minutos de la matriz tras la grabación.
 - [x] PDF regenerado el 22-12-2026; revisar el fichero final antes de subirlo.
-
-## Vídeo
-
-- [ ] Grabar ≥10 minutos sobre el producto real.
-- [ ] Subir como no listado.
-- [ ] Comprobar el enlace en incógnito.
 
 ## Despliegue
 
@@ -54,11 +46,11 @@ Frontend: https://github.com/danielfdez17/regcheck  (tag v1.0-practica3)
 Backend:  https://github.com/danielfdez17/regcheck-backend  (tag v1.0-practica3)
 App:      https://regcheck-production.up.railway.app/
 API:      https://regcheck-backend-production.up.railway.app/
-Vídeo: <PEGAR ENLACE>
 
 Demo local: make up-fullstack desde el repo frontend, con ambos repos clonados como hermanos.
 Cuenta de prueba: demo@example.com / DemoRegCheck1!
 
 El 22-12-2026 el frontend público respondía y la API pública devolvía 502.
 La demostración completa del flujo autenticado se hace en local o con Docker.
+Esta entrega de recuperación no incluye vídeo de demostración.
 ```
