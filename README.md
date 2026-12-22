@@ -2,6 +2,11 @@
 
 GDPR compliance checklist application. This repository contains the React + Vite frontend. The API lives in [regcheck-backend](https://github.com/danielfdez17/regcheck-backend).
 
+Public deployment:
+
+- App: https://regcheck-production.up.railway.app/
+- API: https://regcheck-backend-production.up.railway.app/
+
 A person outside the project should be able to start the product from this README without extra help.
 
 ## What the product does
