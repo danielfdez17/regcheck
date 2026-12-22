@@ -49,7 +49,7 @@ If the original Practice 1 memory surfaces with different wording, replace this 
 | RNF-04 | Cumplido | bcrypt, JWT, isolation, validation, rate limit, production secret check, headers. Residual dependency CVEs documented |
 | RNF-05 | Cumplido | EN/ES UI verified |
 | RNF-06 | Cumplido | Per-repo Compose plus `docker-compose.fullstack.yml` |
-| RNF-07 | Parcial | Practice 3 memory updated on 22-12-2026; video and campus submission remain |
+| RNF-07 | Parcial | Practice 3 memory and project report updated on 22-12-2026; campus submission remains. The demonstration video is omitted from this recovery |
 | RNF-08 | Cumplido | Roadmap documented in `PROJECT-REPORT.md` §24 |
 
 ## Justified modifications
