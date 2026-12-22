@@ -2,6 +2,7 @@
 
 Duración objetivo: **12–14 minutos**. Mínimo obligatorio: 10 minutos.  
 Grabar sobre el producto real (`make up-fullstack` o `make dev` en ambos repos).  
+Si la API pública responde el día de la grabación, se puede abrir también https://regcheck-production.up.railway.app/. El 22-12-2026 esa API devolvía 502, así que la grabación de referencia es local.  
 Cuenta demo: `demo@example.com` / `DemoRegCheck1!`.
 
 Los minutos de la matriz de trazabilidad son **orientativos** hasta que exista la grabación. Tras grabar, sustituirlos por los minutos reales y actualizar la portada con el enlace.
@@ -19,7 +20,7 @@ Los minutos de la matriz de trazabilidad son **orientativos** hasta que exista l
 | RF-10 | 08:30–09:15 | Exportar CSV, Markdown y PDF. |
 | RNF-05 | 09:15–09:40 | Cambiar idioma EN/ES. |
 | Errores y seguridad | 09:40–11:20 | Contraseña débil en registro, token ausente (API 401), rate limit si se puede mostrar sin alargar, cabeceras, secreto por defecto en producción. |
-| Cierre | 11:20–12:30 | Limitaciones: sin URL pública, evidencias solo metadatos, JWT en `sessionStorage`, CVEs residuales de dependencias, catálogo en inglés. |
+| Cierre | 11:20–12:30 | Limitaciones: API pública no operativa el 22-12-2026, evidencias solo metadatos, JWT en `sessionStorage`, CVEs residuales de dependencias, catálogo en inglés. Mostrar las URLs de GitHub y, si responde, la del frontend. |
 
 ## Comprobaciones antes de subir
 
