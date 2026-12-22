@@ -1,7 +1,7 @@
 # Practice 3 — reconstructed Practice 1 requirements
 
-**Date:** 19-12-2026  
-**Baseline sources:** Practice 1 brief, `PROJECT-REPORT.md` (22-05-2026), current code, local smoke tests on 19-12-2026.  
+**Date:** 22-12-2026  
+**Baseline sources:** Practice 1 brief, `PROJECT-REPORT.md` (22-05-2026), current code, local smoke tests on 19-12-2026, Railway and GitHub check on 22-12-2026.  
 **Teacher feedback available:** final grade 8/10. No written comments.
 
 If the original Practice 1 memory surfaces with different wording, replace this list and keep the IDs stable in the memory.
@@ -44,16 +44,16 @@ If the original Practice 1 memory surfaces with different wording, replace this 
 | RF-09 | Cumplido | Evidence metadata persisted on the checklist item |
 | RF-10 | Cumplido | CSV, Markdown, native PDF, and HTML print-to-PDF |
 | RNF-01 | Cumplido | Dual-repo README, `.env.example`, full-stack Compose, demo credentials |
-| RNF-02 | Cumplido | Repos, license, `.gitignore`, `.env.example`, rewritten READMEs. Tag `v1.0-practica3` still pending commit |
-| RNF-03 | Modificado | Hetzner was not completed; Railway URLs return 404. Practice 3 allows local/Docker demo |
+| RNF-02 | Cumplido | Repos, license, `.gitignore`, `.env.example`, rewritten READMEs. Tag `v1.0-practica3` published on both repos |
+| RNF-03 | Modificado | Hetzner was not completed. Practice 3 allows local/Docker demo. On 22-12-2026 the Railway frontend returned 200 and the public API returned 502 |
 | RNF-04 | Cumplido | bcrypt, JWT, isolation, validation, rate limit, production secret check, headers. Residual dependency CVEs documented |
 | RNF-05 | Cumplido | EN/ES UI verified |
 | RNF-06 | Cumplido | Per-repo Compose plus `docker-compose.fullstack.yml` |
-| RNF-07 | Parcial | Practice 3 memory draft exists; video, tags, and campus submission remain |
+| RNF-07 | Parcial | Practice 3 memory updated on 22-12-2026; video and campus submission remain |
 | RNF-08 | Cumplido | Roadmap documented in `PROJECT-REPORT.md` §24 |
 
 ## Justified modifications
 
 - **RF-03 / RF-04:** Practice 1 knowledge base listed ISO/IEC 27001 as a selectable framework. The May 2026 report already marked it for hiding. Practice 3 hides the ISO 27001 rule and keeps GDPR as the only framework option because the catalog has no complete ISO control set.
-- **RNF-03:** Practice 1 asked for Hetzner. Railway was used for the May demo and is currently offline. Practice 3 accepts a local or container demo; the memory states this explicitly.
+- **RNF-03:** Practice 1 asked for Hetzner. Railway is the public host. On 22-12-2026 the frontend URL responded and the API URL returned 502. Practice 3 accepts a local or container demo; the memory states this explicitly and lists the deployed URLs.
 - **RF-10:** Native PDF is now generated with fpdf2. HTML print-to-PDF remains available as a secondary path.
