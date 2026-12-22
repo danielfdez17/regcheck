@@ -24,3 +24,5 @@
 - Memory draft uses `P3_GrupoXX_Memoria.md` / PDF until the real group number is supplied.
 - Product work proceeds on the reconstructed `RF-xx` / `RNF-xx` list in `REQUIREMENTS.md`.
 - Demo target is local Docker first. A public URL is optional for Practice 3.
+- Public URLs as of 22-12-2026: frontend https://regcheck-production.up.railway.app/ (HTTP 200); API https://regcheck-backend-production.up.railway.app/ (HTTP 502).
+- Delivery tag `v1.0-practica3` is published on both GitHub repositories.
