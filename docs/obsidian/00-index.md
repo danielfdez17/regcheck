@@ -61,8 +61,8 @@
 
 - [[practice-3/ADMIN]]
 - [[practice-3/REQUIREMENTS]]
+- [[practice-3/PROJECT-REPORT]]
 - [[practice-3/submission/P3_GrupoXX_Memoria]]
-- [[practice-3/submission/VIDEO-SCRIPT]]
 - [[practice-3/submission/SUBMISSION-CHECKLIST]]
 
 ## Context links
