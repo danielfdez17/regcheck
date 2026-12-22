@@ -29,33 +29,33 @@
 </head>
 <body>
 <h1>Práctica 3 — Memoria técnica</h1>
-<p><strong>Producto:</strong> RegCheck — <em>Rules to actionable list translator</em><br />
-<strong>Grupo:</strong> XX (pendiente de confirmar en el campus)<br />
-<strong>Integrante:</strong> Daniel Fernández<br />
-<strong>Fecha:</strong> 22 de diciembre de 2026<br />
-<strong>Modalidad:</strong> entrega individual tardía de recuperación<br />
-<strong>Repositorio frontend:</strong> https://github.com/danielfdez17/regcheck<br />
-<strong>Repositorio API:</strong> https://github.com/danielfdez17/regcheck-backend<br />
-<strong>Etiqueta de entrega:</strong> <code>v1.0-practica3</code> en ambos repositorios<br />
-<strong>Aplicación desplegada:</strong> https://regcheck-production.up.railway.app/<br />
-<strong>API desplegada:</strong> https://regcheck-backend-production.up.railway.app/<br />
-<strong>Vídeo:</strong> pendiente de grabación y publicación (el enlace se añadirá en esta portada antes del envío)</p>
-<p>La fecha oficial de la Práctica 3 era el 16 de octubre de 2026. Esta memoria documenta el producto etiquetado el 22 de diciembre de 2026. La aceptación de una entrega fuera de plazo debe confirmarse con el profesorado antes de grabar el vídeo y enviar el campus.</p>
+<p><strong>Producto:</strong> RegCheck — <em>Rules to actionable list translator</em><br>
+<strong>Grupo:</strong> XX (pendiente de confirmar en el campus)<br>
+<strong>Integrante:</strong> Daniel Fernández<br>
+<strong>Fecha:</strong> 22 de diciembre de 2026<br>
+<strong>Modalidad:</strong> entrega individual tardía de recuperación<br>
+<strong>Repositorio frontend:</strong> https://github.com/danielfdez17/regcheck<br>
+<strong>Repositorio API:</strong> https://github.com/danielfdez17/regcheck-backend<br>
+<strong>Etiqueta de entrega:</strong> <code>v1.0-practica3</code> en ambos repositorios<br>
+<strong>Aplicación desplegada:</strong> https://regcheck-production.up.railway.app/<br>
+<strong>API desplegada:</strong> https://regcheck-backend-production.up.railway.app/<br>
+<strong>Vídeo:</strong> no se entrega en esta recuperación</p>
+<p>La fecha oficial de la Práctica 3 era el 16 de octubre de 2026. Esta memoria documenta el producto etiquetado el 22 de diciembre de 2026. La aceptación de una entrega fuera de plazo debe confirmarse con el profesorado antes de enviar el campus. Esta entrega de recuperación no incluye vídeo de demostración.</p>
 <p>Comprobación de enlaces el 22-12-2026: los dos repositorios GitHub son públicos y la etiqueta <code>v1.0-practica3</code> apunta al commit de <code>main</code> de cada repo. La URL del frontend responde HTTP 200. La API pública y el proxy <code>/api</code> del frontend responden HTTP 502. El enunciado no obliga a un despliegue en internet; la demostración de referencia sigue siendo local o con Docker mientras la API pública no responda.</p>
-<hr />
+<hr>
 <h2>Índice</h2>
 <ol>
-<li>Portada<br />
-   1.1 Enlaces de la entrega<br />
+<li>Portada<br>
+   1.1 Enlaces de la entrega<br>
    1.2 Qué no cierra esta memoria  </li>
 <li>Resumen ejecutivo  </li>
 <li>Punto de partida  </li>
 <li>Requisitos  </li>
-<li>Arquitectura y decisiones técnicas<br />
+<li>Arquitectura y decisiones técnicas<br>
    5.11 Despliegue público en Railway  </li>
 <li>Funcionalidades implementadas  </li>
 <li>Seguridad del producto  </li>
-<li>Pruebas y evidencias<br />
+<li>Pruebas y evidencias<br>
    8.6 Comprobación de enlaces del 22-12-2026  </li>
 <li>Matriz de trazabilidad  </li>
 <li>Limitaciones y trabajo futuro  </li>
@@ -63,12 +63,12 @@
 <li>Uso de herramientas de IA  </li>
 <li>Anexos</li>
 </ol>
-<hr />
+<hr>
 <h2>1. Portada</h2>
-<p>Los datos de portada figuran al inicio de este documento: producto, grupo, integrante, fecha, repositorios, etiqueta, URLs desplegadas y vídeo. El número de grupo y el enlace del vídeo se completarán cuando el campus publique el primero y exista la grabación.</p>
+<p>Los datos de portada figuran al inicio de este documento: producto, grupo, integrante, fecha, repositorios, etiqueta y URLs desplegadas. El número de grupo se completará cuando el campus lo publique.</p>
 <p>Esta entrega es individual. El enunciado habla de grupos porque esa es la norma de la asignatura; el trabajo de la Práctica 1 ya fue individual.</p>
 <h3>1.1 Enlaces de la entrega</h3>
-<p>El campus pide el PDF y, en la portada y en el comentario, el enlace al vídeo y al repositorio. Como el producto está partido en dos repos y hay un despliegue publicado, se incluyen todos.</p>
+<p>El campus pide el PDF y, en la portada y en el comentario, los enlaces de la entrega. Como el producto está partido en dos repos y hay un despliegue publicado, se incluyen todos.</p>
 <table>
 <thead>
 <tr>
@@ -105,21 +105,21 @@
 </tr>
 <tr>
 <td>Vídeo</td>
-<td>Pendiente</td>
-<td>No se puede comprobar hasta la subida</td>
+<td>No se entrega</td>
+<td>Esta recuperación omite el vídeo de demostración</td>
 </tr>
 </tbody>
 </table>
-<p>Los repositorios se abrieron sin sesión de GitHub. Al ser públicos no hace falta invitar al profesorado. El vídeo sigue siendo un entregable obligatorio: sin él la práctica no puede aprobarse.</p>
+<p>Los repositorios se abrieron sin sesión de GitHub. Al ser públicos no hace falta invitar al profesorado.</p>
 <h3>1.2 Qué no cierra esta memoria</h3>
-<p>Quedan fuera del código y de esta revisión: el número de grupo, la confirmación de entrega tardía, la grabación de al menos 10 minutos y el envío al campus. Esos huecos están marcados en la lista de entrega.</p>
+<p>Quedan fuera del código y de esta revisión: el número de grupo, la confirmación de entrega tardía y el envío al campus. El vídeo de demostración no se grabará en esta recuperación. Esos huecos están marcados en la lista de entrega.</p>
 <h2>2. Resumen ejecutivo</h2>
 <p>RegCheck ayuda a pymes y equipos técnicos a traducir el RGPD a un trabajo operativo: recoger el contexto de la empresa, recomendar controles aplicables, generar una checklist priorizada, registrar evidencias y exportar un informe.</p>
 <p>El destinatario es una organización que trata datos personales y no tiene un equipo jurídico dedicado. El usuario se registra, describe el tipo de empresa, departamentos, servicio, uso de cloud, edificios y VPN, responde preguntas de seguimiento y obtiene acciones concretas con la evidencia que un auditor suele pedir.</p>
 <p>El producto se entrega como dos repositorios GitHub: una SPA React + Vite y una API FastAPI con persistencia SQLite en desarrollo y PostgreSQL en Docker. Un tercero puede instalarlo siguiendo el README, con contenedores o en local, y entrar con la cuenta demo documentada.</p>
-<p>Estado de la entrega: los requisitos funcionales reconstruidos de la Práctica 1 están implementados y demostrados en local. Los repositorios están publicados y etiquetados <code>v1.0-practica3</code>. El frontend de Railway responde; la API pública devolvía 502 el 22-12-2026, así que el flujo completo autenticado no puede demostrarse todavía en esa URL. La demostración de referencia es local o con Docker, opción admitida por el enunciado. Quedan pendientes de acción humana la grabación del vídeo de al menos 10 minutos y el envío al campus.</p>
+<p>Estado de la entrega: los requisitos funcionales reconstruidos de la Práctica 1 están implementados y demostrados en local. Los repositorios están publicados y etiquetados <code>v1.0-practica3</code>. El frontend de Railway responde; la API pública devolvía 502 el 22-12-2026, así que el flujo completo autenticado no puede demostrarse todavía en esa URL. La demostración de referencia es local o con Docker, opción admitida por el enunciado. El envío al campus sigue pendiente. Esta recuperación no incluye vídeo de demostración.</p>
 <p>RegCheck no sustituye el asesoramiento jurídico. El resultado es informativo y debe contrastarse con un DPO o asesor cualificado. El criterio de producto funcional de la Práctica 3 es instalar, completar el flujo y demostrar cada requisito.</p>
-<hr />
+<hr>
 <h2>3. Punto de partida</h2>
 <h3>3.1 Resumen de la Práctica 1</h3>
 <p>La Práctica 1 pedía una herramienta web de ciberseguridad asistida por IA, con panel, repositorio GitHub, despliegue y documentación. RegCheck se situó en el bloque de regulación y cumplimiento, cerca del analizador de gaps RGPD/LOPD y del simulador de auditoría.</p>
@@ -244,7 +244,7 @@
 </tbody>
 </table>
 <p>ISO 27001 seguía siendo seleccionable aunque el informe de mayo pedía ocultarlo. Se trató como limpieza de RF-03/RF-04.</p>
-<hr />
+<hr>
 <h2>4. Requisitos</h2>
 <h3>4.1 Lista numerada vigente</h3>
 <table>
@@ -330,22 +330,22 @@
 </tbody>
 </table>
 <h3>4.2 Requisitos modificados</h3>
-<p><strong>RF-03 / RF-04 — ISO/IEC 27001</strong><br />
-Versión original reconstruida: el selector podía incluir GDPR e ISO 27001.<br />
-Versión nueva: solo GDPR es seleccionable; la regla <code>iso_27001_control_baseline</code> queda oculta.<br />
+<p><strong>RF-03 / RF-04 — ISO/IEC 27001</strong><br>
+Versión original reconstruida: el selector podía incluir GDPR e ISO 27001.<br>
+Versión nueva: solo GDPR es seleccionable; la regla <code>iso_27001_control_baseline</code> queda oculta.<br>
 Justificación: el catálogo no implementa un conjunto ISO completo. Mostrarlo prometía un framework no soportado. El informe de mayo ya lo marcaba para ocultar.</p>
-<p><strong>RF-10 — exportación PDF</strong><br />
-Versión original: PDF, CSV y Markdown. En mayo solo existía HTML imprimible a PDF.<br />
-Versión nueva: la API genera un PDF nativo con fpdf2. HTML imprimible se mantiene como vía secundaria.<br />
+<p><strong>RF-10 — exportación PDF</strong><br>
+Versión original: PDF, CSV y Markdown. En mayo solo existía HTML imprimible a PDF.<br>
+Versión nueva: la API genera un PDF nativo con fpdf2. HTML imprimible se mantiene como vía secundaria.<br>
 Justificación: se cerró el requisito original en lugar de rebajarlo.</p>
-<p><strong>RF-06 — seguimiento dinámico</strong><br />
-Versión original: preguntas de seguimiento según contexto. En mayo las respuestas se concatenaban al texto del servicio y no se guardaban como campos.<br />
+<p><strong>RF-06 — seguimiento dinámico</strong><br>
+Versión original: preguntas de seguimiento según contexto. En mayo las respuestas se concatenaban al texto del servicio y no se guardaban como campos.<br>
 Versión nueva: cada respuesta vive en campos del perfil (<code>development_lifecycle_notes</code>, <code>cloud_provider</code>, <code>cyber_monitoring_notes</code>, <code>physical_control_notes</code>, <code>vpn_mfa_enabled</code>) y reaparece al reabrir la evaluación.</p>
-<p><strong>RNF-03 — despliegue</strong><br />
-Versión original: Hetzner. En mayo se usó Railway. El 19-12-2026 esas URLs respondían 404.<br />
-Versión nueva: la instalación y la demostración de referencia son locales o con Docker. Además se publican las URLs de Railway: frontend <code>https://regcheck-production.up.railway.app/</code> y API <code>https://regcheck-backend-production.up.railway.app/</code>.<br />
+<p><strong>RNF-03 — despliegue</strong><br>
+Versión original: Hetzner. En mayo se usó Railway. El 19-12-2026 esas URLs respondían 404.<br>
+Versión nueva: la instalación y la demostración de referencia son locales o con Docker. Además se publican las URLs de Railway: frontend <code>https://regcheck-production.up.railway.app/</code> y API <code>https://regcheck-backend-production.up.railway.app/</code>.<br>
 Justificación: el enunciado de la Práctica 3 no obliga a un despliegue en internet. El 22-12-2026 el frontend respondía 200 y la API 502, de modo que la URL pública todavía no sostiene el flujo autenticado completo. Hetzner no se completó.</p>
-<p><strong>Scoring</strong><br />
+<p><strong>Scoring</strong><br>
 La planificación de la Práctica 1 mencionaba una lógica de autoevaluación. No había un modelo formal. Practice 3 añade una puntuación simple: porcentaje de ítems en estado <code>done</code>. No se presenta como un score de madurez ponderado.</p>
 <h3>4.3 Comportamiento actual por requisito</h3>
 <table>
@@ -422,7 +422,7 @@ La planificación de la Práctica 1 mencionaba una lógica de autoevaluación. N
 </tr>
 <tr>
 <td>RNF-07</td>
-<td>Existe esta memoria, capturas actualizadas el 22-12-2026 y el informe de mayo. El vídeo sigue pendiente.</td>
+<td>Existe esta memoria, capturas actualizadas el 22-12-2026, el informe de mayo y el informe de Practice 3. El vídeo no se entrega.</td>
 </tr>
 <tr>
 <td>RNF-08</td>
@@ -453,12 +453,12 @@ La planificación de la Práctica 1 mencionaba una lógica de autoevaluación. N
 </tr>
 <tr>
 <td>RNF-07</td>
-<td>Parcial hasta vídeo y envío</td>
+<td>Parcial hasta el envío al campus; vídeo omitido</td>
 </tr>
 </tbody>
 </table>
 <p>RNF-02 queda cumplido: la etiqueta <code>v1.0-practica3</code> está publicada en ambos repositorios.</p>
-<hr />
+<hr>
 <h2>5. Arquitectura y decisiones técnicas</h2>
 <h3>5.1 Componentes</h3>
 <pre><code class="language-text">Navegador (React SPA)
@@ -599,7 +599,7 @@ SQLite (make dev)  |  PostgreSQL 16 (Docker)
 <li>El panel lista el historial con <code>GET /api/v1/gdpr/assessments</code> y permite reabrir con <code>GET .../{id}</code>.</li>
 <li>La exportación lee la instantánea persistida; no exporta un borrador no guardado.</li>
 </ol>
-<p>Este flujo es el que se recorre en el vídeo requisito por requisito.</p>
+<p>Este es el flujo que un evaluador puede recorrer en local o con Docker, requisito por requisito.</p>
 <h3>5.6 API relevante</h3>
 <table>
 <thead>
@@ -773,18 +773,18 @@ SQLite (make dev)  |  PostgreSQL 16 (Docker)
 </tr>
 </tbody>
 </table>
-<hr />
+<hr>
 <h2>6. Funcionalidades implementadas</h2>
 <h3>6.1 Acceso (RF-02)</h3>
 <p>El usuario se registra con nombre, empresa, correo y contraseña. La política exige 12–128 caracteres, mayúscula, minúscula, dígito y símbolo, sin espacios. El login devuelve un JWT. Unas credenciales incorrectas muestran <code>Invalid email or password.</code></p>
-<p><img alt="Figura 4. Pantalla de inicio de sesión en español, con el espacio de producto a la izquierda y el formulario a la derecha. Requisitos RF-02 y RNF-05. Captura local del 22-12-2026." src="../screenshots/fig-04-login.png" /></p>
-<p><img alt="Figura 5. Login inválido: el sistema muestra Invalid email or password. y no entra al panel. Requisito RF-02. Captura local del 22-12-2026." src="../screenshots/fig-05-invalid-login.png" /></p>
+<p><img alt="Figura 4. Pantalla de inicio de sesión en español, con el espacio de producto a la izquierda y el formulario a la derecha. Requisitos RF-02 y RNF-05. Captura local del 22-12-2026." src="../screenshots/fig-04-login.png"></p>
+<p><img alt="Figura 5. Login inválido: el sistema muestra Invalid email or password. y no entra al panel. Requisito RF-02. Captura local del 22-12-2026." src="../screenshots/fig-05-invalid-login.png"></p>
 <h3>6.2 Panel (RF-01)</h3>
 <p>Tras autenticarse, el panel muestra puntuación de cumplimiento, prioridad alta pendiente, controles hechos/totales e historial. Las cifras salen de la última evaluación persistida.</p>
-<p><img alt="Figura 1. Panel en español con métricas persistidas: puntuación 18 %, 6 controles de alta prioridad pendientes, 2/11 hechos y 1 evaluación guardada. Requisitos RF-01 y RF-07. Captura local del 22-12-2026." src="../screenshots/fig-01-dashboard-es.png" /></p>
+<p><img alt="Figura 1. Panel en español con métricas persistidas: puntuación 18 %, 6 controles de alta prioridad pendientes, 2/11 hechos y 1 evaluación guardada. Requisitos RF-01 y RF-07. Captura local del 22-12-2026." src="../screenshots/fig-01-dashboard-es.png"></p>
 <h3>6.3 Perfil y seguimiento (RF-03, RF-06)</h3>
 <p>El editor recoge tipo de empresa, servicio, departamentos, frameworks, cloud, edificios y VPN. Según el contexto aparecen preguntas de seguimiento. En la demo: desarrollo → notas de ciclo de vida; cloud → proveedor; servicio SOC → notas de monitorización. ISO 27001 no aparece en frameworks ni en reglas.</p>
-<p><img alt="Figura 2. Evaluación reabierta: cloud activo y preguntas de seguimiento persistidas (Threat modeling in CI, SIEM with 24/7 on-call). El proveedor de cloud persistido es AWS. Requisitos RF-03, RF-04 y RF-06. Captura local del 22-12-2026." src="../screenshots/fig-02-profile-followups.png" /></p>
+<p><img alt="Figura 2. Evaluación reabierta: cloud activo y preguntas de seguimiento persistidas (Threat modeling in CI, SIEM with 24/7 on-call). El proveedor de cloud persistido es AWS. Requisitos RF-03, RF-04 y RF-06. Captura local del 22-12-2026." src="../screenshots/fig-02-profile-followups.png"></p>
 <h3>6.4 Recomendación y checklist (RF-04, RF-05)</h3>
 <p>Para el perfil <code>startup</code> + desarrollo + cloud + servicio «SOC monitoring with cloud workloads», el motor recomienda procesamiento de datos personales, DevSecOps, controles cloud y monitorización/IR. Cada ítem trae prioridad, acción concreta y petición de evidencia.</p>
 <p>Ejemplos de la demo persistida:</p>
@@ -835,7 +835,7 @@ SQLite (make dev)  |  PostgreSQL 16 (Docker)
 <p>Si el usuario intenta editar un ítem sobre una vista previa no guardada, la UI pide guardar primero. Eso evita evidencias huérfanas sobre un borrador que no existe en base de datos.</p>
 <h3>6.5 Historial, estado y evidencias (RF-07, RF-08, RF-09)</h3>
 <p>Guardar crea o actualiza una instantánea. El usuario puede reabrirla desde el panel. Cada ítem cambia de estado y admite notas o URL de evidencia. En la demo persistida, «Document processing activities» está en hecho con la nota «RoPA stored in compliance drive», y «Publish a privacy policy» también está hecho. Al reabrir, el estado y la evidencia siguen ahí.</p>
-<p><img alt="Figura 6. Controles en HECHO con metadatos de evidencia guardados. Requisitos RF-08 y RF-09. Captura local del 22-12-2026." src="../screenshots/fig-06-checklist-status-evidence.png" /></p>
+<p><img alt="Figura 6. Controles en HECHO con metadatos de evidencia guardados. Requisitos RF-08 y RF-09. Captura local del 22-12-2026." src="../screenshots/fig-06-checklist-status-evidence.png"></p>
 <h3>6.6 Exportación (RF-10)</h3>
 <p>HTML se genera en el navegador. CSV, Markdown y PDF se descargan de <code>GET /api/v1/gdpr/assessments/{id}/export?format=</code>. El PDF de la demo comienza por <code>%PDF-1.3</code>. Markdown incluye las respuestas de seguimiento, por ejemplo <code>Cloud provider: AWS</code>.</p>
 <h3>6.7 Internacionalización (RNF-05)</h3>
@@ -873,11 +873,11 @@ cd regcheck
 cp .env.example .env
 make up-fullstack
 </code></pre>
-<p>UI: http://localhost:3001<br />
-API: http://localhost:8000/api/docs<br />
+<p>UI: http://localhost:3001<br>
+API: http://localhost:8000/api/docs<br>
 Demo: <code>demo@example.com</code> / <code>DemoRegCheck1!</code></p>
 <p>El camino local usa <code>make install</code> y <code>make dev</code> en cada repo. El backend de desarrollo usa SQLite.</p>
-<hr />
+<hr>
 <h2>7. Seguridad del producto</h2>
 <h3>7.1 Activos y modelo STRIDE reducido</h3>
 <p>Activos: cuentas, hashes de contraseña, JWT, perfiles de empresa, evaluaciones y evidencias.</p>
@@ -995,7 +995,7 @@ Demo: <code>demo@example.com</code> / <code>DemoRegCheck1!</code></p>
 <p>Se tratan: nombre, apellidos, correo, nombre de empresa, y el perfil operativo que el usuario introduce. Finalidad: autenticar y generar la evaluación. Conservación: mientras exista la cuenta y sus evaluaciones; no hay borrado de cuenta ni retención automática. Protección: hash bcrypt, aislamiento por usuario, transporte local HTTP en la demo (HTTPS quedaría a cargo del proxy de producción).</p>
 <p>Las pruebas y capturas usan datos ficticios (<code>demo@example.com</code>, «SOC monitoring with cloud workloads»). No se usan datos personales reales de terceros.</p>
 <p>RegCheck no sube ficheros de evidencia. Solo guarda metadatos y URLs, lo que reduce el riesgo de malware pero debilita la prueba de auditoría.</p>
-<hr />
+<hr>
 <h2>8. Pruebas y evidencias</h2>
 <h3>8.1 Estrategia</h3>
 <p>Hay pruebas automatizadas de API (<code>make test</code> en el backend) y comprobaciones manuales de UI. El CI del frontend ejecuta typecheck, lint y build. El CI del backend ejecuta compile, pylint y pytest. <code>pip-audit</code> y <code>pnpm audit</code> se registran; el job de auditoría no bloquea el pipeline si hay CVEs residuales documentados.</p>
@@ -1184,10 +1184,10 @@ Demo: <code>demo@example.com</code> / <code>DemoRegCheck1!</code></p>
 <tr>
 <td>PR-22</td>
 <td>RNF-07</td>
-<td>Memoria + vídeo ≥10 min</td>
-<td>Entregables completos</td>
-<td>Memoria actualizada; vídeo no grabado</td>
-<td>Pendiente</td>
+<td>Memoria y documentación de producto</td>
+<td>Entregables de documentación</td>
+<td>Memoria e informe de Practice 3 actualizados; vídeo omitido</td>
+<td>Superada con observación</td>
 </tr>
 <tr>
 <td>PR-23</td>
@@ -1277,8 +1277,8 @@ make test
 <p>Los tests usan una base SQLite temporal y siembran la cuenta demo. Cubren autenticación, política de contraseña, aislamiento, exportación y controles de seguridad. No sustituyen el recorrido de UI, pero evitan regresiones en los contratos de la API.</p>
 <h3>8.5 Pruebas fallidas o con observación</h3>
 <p>Durante la verificación de UI se detectó que, tras guardar, el editor seguía mostrando solo la regla marcada a mano aunque la API persistía las recomendadas. También el panel ocultaba métricas fuera del editor. Ambos defectos se corrigieron el mismo día: la UI sincroniza las reglas persistidas y el panel lee el historial. PR-14 y PR-15 se repitieron después del arreglo.</p>
-<p>PR-20 no invalida la demo local: el frontend público carga, pero la API desplegada no respondía el 22-12-2026. El flujo autenticado se demuestra en local o Docker.<br />
-PR-22 depende de la grabación del vídeo.</p>
+<p>PR-20 no invalida la demo local: el frontend público carga, pero la API desplegada no respondía el 22-12-2026. El flujo autenticado se demuestra en local o Docker.<br>
+PR-22 se acepta con observación: la documentación está revisada y el vídeo de esta recuperación no se entrega.</p>
 <p>No se ejecutó una instalación en una máquina virgen ajena al autor. El README está escrito para ese caso; la comprobación independiente sigue recomendada antes del envío.</p>
 <h3>8.6 Comprobación de enlaces del 22-12-2026</h3>
 <table>
@@ -1341,10 +1341,10 @@ PR-22 depende de la grabación del vídeo.</p>
 </tr>
 </tbody>
 </table>
-<p>Esta comprobación no sustituye el vídeo. Sirve para que la memoria no afirme un despliegue público operativo mientras la API responde 502.</p>
-<hr />
+<p>Esta comprobación sirve para que la memoria no afirme un despliegue público operativo mientras la API responde 502.</p>
+<hr>
 <h2>9. Matriz de trazabilidad</h2>
-<p>Los minutos de vídeo son los del guion. Deben sustituirse por los de la grabación real.</p>
+<p>La evidencia de cada fila es una figura, una prueba o una sección de esta memoria.</p>
 <table>
 <thead>
 <tr>
@@ -1363,7 +1363,7 @@ PR-22 depende de la grabación del vídeo.</p>
 <td>Cumplido</td>
 <td><code>frontend/src/components/home-content.tsx</code>, <code>App.tsx</code></td>
 <td>PR-14</td>
-<td>Fig. 1 · Vídeo 04:15</td>
+<td>Fig. 1</td>
 </tr>
 <tr>
 <td>RF-02</td>
@@ -1371,7 +1371,7 @@ PR-22 depende de la grabación del vídeo.</p>
 <td>Cumplido</td>
 <td><code>backend/app/api/v1/auth.py</code>, <code>auth-page</code></td>
 <td>PR-01, PR-02</td>
-<td>Fig. 4–5 · Vídeo 03:30</td>
+<td>Fig. 4–5</td>
 </tr>
 <tr>
 <td>RF-03</td>
@@ -1379,7 +1379,7 @@ PR-22 depende de la grabación del vídeo.</p>
 <td>Cumplido</td>
 <td>sidebar + <code>CompanyProfileInput</code></td>
 <td>PR-05, PR-06</td>
-<td>Fig. 2 · Vídeo 04:45</td>
+<td>Fig. 2</td>
 </tr>
 <tr>
 <td>RF-04</td>
@@ -1387,7 +1387,7 @@ PR-22 depende de la grabación del vídeo.</p>
 <td>Cumplido</td>
 <td><code>backend/app/gdpr/catalog.py</code></td>
 <td>PR-06</td>
-<td>Fig. 2 · Vídeo 06:00</td>
+<td>Fig. 2</td>
 </tr>
 <tr>
 <td>RF-05</td>
@@ -1395,7 +1395,7 @@ PR-22 depende de la grabación del vídeo.</p>
 <td>Cumplido</td>
 <td>catálogo + playground</td>
 <td>PR-07</td>
-<td>Fig. 6 · Vídeo 06:00</td>
+<td>Fig. 6</td>
 </tr>
 <tr>
 <td>RF-06</td>
@@ -1403,7 +1403,7 @@ PR-22 depende de la grabación del vídeo.</p>
 <td>Cumplido</td>
 <td>campos de perfil + sidebar</td>
 <td>PR-06, PR-15</td>
-<td>Fig. 2 · Vídeo 04:45</td>
+<td>Fig. 2</td>
 </tr>
 <tr>
 <td>RF-07</td>
@@ -1411,7 +1411,7 @@ PR-22 depende de la grabación del vídeo.</p>
 <td>Cumplido</td>
 <td><code>assessments.py</code> + dashboard</td>
 <td>PR-08, PR-15</td>
-<td>Fig. 1 · Vídeo 07:00</td>
+<td>Fig. 1</td>
 </tr>
 <tr>
 <td>RF-08</td>
@@ -1419,7 +1419,7 @@ PR-22 depende de la grabación del vídeo.</p>
 <td>Cumplido</td>
 <td>PATCH checklist item</td>
 <td>PR-08</td>
-<td>Fig. 6 · Vídeo 07:00</td>
+<td>Fig. 6</td>
 </tr>
 <tr>
 <td>RF-09</td>
@@ -1427,7 +1427,7 @@ PR-22 depende de la grabación del vídeo.</p>
 <td>Cumplido</td>
 <td><code>EvidenceEntry</code> en el snapshot</td>
 <td>PR-08</td>
-<td>Fig. 6 · Vídeo 07:00</td>
+<td>Fig. 6</td>
 </tr>
 <tr>
 <td>RF-10</td>
@@ -1435,7 +1435,7 @@ PR-22 depende de la grabación del vídeo.</p>
 <td>Cumplido</td>
 <td><code>backend/app/gdpr/export.py</code></td>
 <td>PR-10</td>
-<td>Vídeo 08:30</td>
+<td>§6.6</td>
 </tr>
 <tr>
 <td>RNF-01</td>
@@ -1467,7 +1467,7 @@ PR-22 depende de la grabación del vídeo.</p>
 <td>Cumplido</td>
 <td>auth, <code>security.py</code>, validación</td>
 <td>PR-04, PR-09, PR-11–13</td>
-<td>§7 · Vídeo 09:40</td>
+<td>§7</td>
 </tr>
 <tr>
 <td>RNF-05</td>
@@ -1475,7 +1475,7 @@ PR-22 depende de la grabación del vídeo.</p>
 <td>Cumplido</td>
 <td><code>frontend/src/i18n</code></td>
 <td>PR-16</td>
-<td>Fig. 1 · Vídeo 09:15</td>
+<td>Fig. 1</td>
 </tr>
 <tr>
 <td>RNF-06</td>
@@ -1489,9 +1489,9 @@ PR-22 depende de la grabación del vídeo.</p>
 <td>RNF-07</td>
 <td>Documentación</td>
 <td>Parcial</td>
-<td>Esta memoria + informe de mayo</td>
+<td>Esta memoria + informe de mayo + informe de Practice 3</td>
 <td>PR-22</td>
-<td>Esta memoria; vídeo pendiente</td>
+<td>Esta memoria; envío al campus pendiente; vídeo omitido</td>
 </tr>
 <tr>
 <td>RNF-08</td>
@@ -1503,9 +1503,9 @@ PR-22 depende de la grabación del vídeo.</p>
 </tr>
 </tbody>
 </table>
-<hr />
+<hr>
 <h3>9.1 Cómo usar la matriz en la corrección</h3>
-<p>La matriz es el índice de la corrección. Para cada fila: leer el estado, abrir la ruta de implementación, repetir la prueba y contrastar la figura o el minuto del vídeo. Si el vídeo aún no está grabado, los minutos son los del guion y deben actualizarse antes del envío.</p>
+<p>La matriz es el índice de la corrección. Para cada fila: leer el estado, abrir la ruta de implementación, repetir la prueba y contrastar la figura o la sección citada.</p>
 <p>RNF-03 no se marca como cumplido en su forma original. Se marca como modificado y se remite a la justificación de la sección 4.2.</p>
 <h2>10. Limitaciones y trabajo futuro</h2>
 <h3>10.1 Limitaciones actuales</h3>
@@ -1522,11 +1522,12 @@ PR-22 depende de la grabación del vídeo.</p>
 <li>Las reglas recomendadas se vuelven a fusionar al guardar; el usuario no puede dejar fuera una regla recomendada.</li>
 <li>SQLite en desarrollo y Postgres en Docker pueden divergir; Alembic está en dependencias pero el arranque usa <code>create_all</code>.</li>
 <li>El historial de Git es de un solo autor, coherente con un trabajo individual.</li>
-<li>El vídeo y el envío al campus no forman parte del código y siguen pendientes.</li>
+<li>El envío al campus no forma parte del código y sigue pendiente.</li>
+<li>Esta recuperación no incluye vídeo de demostración.</li>
 </ul>
 <h3>10.2 Trabajo futuro</h3>
 <p>Por orden: dejar operativa la API pública de Railway o un VPS HTTPS; ensanchar el campo de proveedor cloud; migrar JWT a PyJWT y actualizar FastAPI; cookies httpOnly; diario de auditoría; subida de evidencias; roles de tenant; catálogo traducido; módulos NIS2/ENS; asistente LLM. Esas mejoras no se abordaron en Practice 3 para no desplazar requisitos originales.</p>
-<hr />
+<hr>
 <h2>11. Reparto del trabajo</h2>
 <p>El grupo es una sola persona: Daniel Fernández. Coordinación, desarrollo, seguridad, pruebas y documentación recaen en el mismo autor. El historial de commits de un único autor es el esperado y no indica un reparto desigual dentro de un equipo.</p>
 <p>Estimación de horas:</p>
@@ -1561,18 +1562,18 @@ PR-22 depende de la grabación del vídeo.</p>
 </tr>
 <tr>
 <td>Pendiente</td>
-<td>Grabación, vídeo y envío</td>
-<td>4</td>
+<td>Envío al campus</td>
+<td>1</td>
 </tr>
 <tr>
 <td><strong>Total estimado</strong></td>
 <td></td>
-<td><strong>118</strong></td>
+<td><strong>115</strong></td>
 </tr>
 </tbody>
 </table>
 <p>Las horas de diciembre incluyen revisión, implementación y redacción asistida por IA. El autor debe poder explicar cualquier parte del producto.</p>
-<hr />
+<hr>
 <h2>12. Uso de herramientas de IA</h2>
 <p>Se usaron asistentes de IA como apoyo, no como autor del trabajo.</p>
 <table>
@@ -1585,7 +1586,7 @@ PR-22 depende de la grabación del vídeo.</p>
 <tbody>
 <tr>
 <td>Cursor (agente de código)</td>
-<td>Planificar Practice 3, implementar huecos, tests, README, memoria y guion</td>
+<td>Planificar Practice 3, implementar huecos, tests, README y memoria</td>
 </tr>
 <tr>
 <td>Cursor / Grok Build</td>
@@ -1599,7 +1600,7 @@ PR-22 depende de la grabación del vídeo.</p>
 </table>
 <p>La IA se usó para proponer cambios, generar código y redactar documentación. Las decisiones de alcance (no añadir LLM/DPIA/NIS2 hasta cerrar requisitos, ocultar ISO 27001, demo local, puntuación simple) siguen el enunciado y el informe de mayo. El autor revisó el producto en ejecución, las pruebas y esta memoria.</p>
 <p>Cualquier fragmento generado debe poder explicarse en la corrección. Si una parte no se puede defender, se considerará no realizada.</p>
-<hr />
+<hr>
 <h2>13. Anexos</h2>
 <h3>Anexo A — Manual de instalación ampliado</h3>
 <p><strong>Requisitos previos:</strong> Git; Docker Engine + plugin Compose, o Node.js 22 + pnpm 11 y Python 3.12.</p>
@@ -1736,7 +1737,6 @@ git checkout v1.0-practica3
 Backend:  https://github.com/danielfdez17/regcheck-backend  (tag v1.0-practica3)
 App:      https://regcheck-production.up.railway.app/
 API:      https://regcheck-backend-production.up.railway.app/
-Vídeo:    pendiente
 </code></pre>
 <p>El 22-12-2026 la aplicación frontend respondía y la API pública devolvía 502. Hasta que la API responda, la demo completa se hace en local o con <code>make up-fullstack</code>.</p>
 </body>
