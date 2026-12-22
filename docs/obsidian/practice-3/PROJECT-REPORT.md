@@ -73,7 +73,7 @@ Practice 3 — *Del prototipo al producto* — asks the same Practice 1 group to
 | Practice 3 deliverable | How RegCheck addresses it |
 |------------------------|---------------------------|
 | **Technical memory (PDF)** | `docs/obsidian/practice-3/submission/P3_GrupoXX_Memoria.pdf` with sections 1–13 |
-| **Demo video ≥ 10 minutes** | Script in `submission/VIDEO-SCRIPT.md`; recording still pending |
+| **Demo video ≥ 10 minutes** | Omitted from this recovery delivery; script removed |
 | **GitHub repository** | Two public repos; tag `v1.0-practica3` |
 | **Traceability matrix** | Memory §9; requirement IDs `RF-01`…`RF-10`, `RNF-01`…`RNF-08` |
 | **Installable product** | Dual README, `.env.example`, Compose, demo credentials |
@@ -152,7 +152,7 @@ sequenceDiagram
 | **DevSecOps engineer** | Secure SDLC evidence | Enable development → DevSecOps controls → follow-up notes and CI evidence |
 | **Cyber/SOC analyst** | Monitoring and IR | Service description mentions SOC → incident response checklist |
 | **Consultant** | Repeatable client intake | New tenant per client → multiple saved assessments → export per engagement |
-| **Academic evaluator** | Install and verify each requirement | README + demo account → local or Docker run → matrix and video |
+| **Academic evaluator** | Install and verify each requirement | README + demo account → local or Docker run → matrix and figures |
 
 ### 3.4 Value delivered
 
@@ -196,7 +196,7 @@ Requirements were numbered for Practice 3 because the reconstructed Practice 1 l
 | RNF-04 | Auth, isolation, validation, secrets | Done | Rate limit, production secret check, headers; residual CVEs documented |
 | RNF-05 | Bilingual UI | Done | EN/ES shell |
 | RNF-06 | Dockerized run path | Done | Per-repo Compose + `docker-compose.fullstack.yml` |
-| RNF-07 | Professional documentation | Partial | Memory updated; video and campus submit remain |
+| RNF-07 | Professional documentation | Partial | Memory and this report updated; campus submit remains. Demonstration video omitted |
 | RNF-08 | Practice 2 roadmap | Done | Historical roadmap in [[PROJECT-REPORT]] §24; updated remainder in §24 of this report |
 
 ### 4.3 Justified modifications
@@ -1002,7 +1002,6 @@ Link checks on 22-12-2026: both GitHub repos public; tags resolve to frontend `3
 | `practice-3/REQUIREMENTS.md` | Numbered RF/RNF list and classification |
 | `practice-3/ADMIN.md` | Late-submit and group-number assumptions |
 | `practice-3/submission/P3_GrupoXX_Memoria.md` | Academic memory source |
-| `practice-3/submission/VIDEO-SCRIPT.md` | Demo script |
 | `practice-3/submission/SUBMISSION-CHECKLIST.md` | Campus checklist |
 | `practice-3/screenshots/` | Memory figures |
 | `docs/obsidian/reports/DD-MM-YYYY.md` | Daily logs |
@@ -1024,7 +1023,7 @@ May 2026 history is in [[PROJECT-REPORT]] §22. Practice 3 recovery work:
 - Full-stack Compose and rewritten READMEs
 - Rate limit, production secret check, security headers, pytest, pip-audit
 - Fix rule sync after save and dashboard metrics outside the editor
-- Draft memory, video script, and submission checklist
+- Draft memory and submission checklist
 
 ### 20-12-2026 — GRC workspace UI
 
@@ -1052,7 +1051,7 @@ Practice 3 brief checks:
 | Check | Status on 22-12-2026 |
 |-------|----------------------|
 | Memory has sections 1–13 | Yes |
-| Cover includes repos and video placeholder | Yes; video link still pending |
+| Cover includes repos | Yes; this recovery states that the video is omitted |
 | Deployed URLs stated | Yes |
 | Traceability covers every RF/RNF | Yes |
 | AI use declared | Yes, in the memory |
@@ -1060,7 +1059,7 @@ Practice 3 brief checks:
 | Repos public, README installable | Yes |
 | Tag `v1.0-practica3` | Published; move the tag if later documentation commits are part of the delivery |
 | No real secrets in the tree | Demo password is documented on purpose |
-| Video ≥ 10 minutes | Pending |
+| Video ≥ 10 minutes | Omitted from this recovery |
 | Campus submit | Pending |
 | Late-submit acceptance | Pending teacher confirmation |
 
@@ -1072,7 +1071,6 @@ Practice 3 brief checks:
 - [x] Dashboard score matches saved work
 - [x] Export CSV, Markdown, PDF, HTML
 - [ ] Public authenticated demo on Railway (API 502 on 22-12-2026)
-- [ ] Record ≥ 10 minute video
 
 ---
 
@@ -1086,7 +1084,7 @@ Practice 3 deliberately did not add LLM, DPIA, or NIS2 features while original r
 |---|------|-----|
 | 1 | Restore a healthy public API | Current Railway API returned 502 |
 | 2 | Widen the cloud-provider field | Value persists; control is hard to read |
-| 3 | Record the demo video and submit campus files | Mandatory deliverables |
+| 3 | Submit campus files | Remaining human delivery step |
 | 4 | Independent README install on a clean machine | Practice 3 functional definition |
 
 ### 24.2 Security and platform
@@ -1186,7 +1184,7 @@ Practice 3 turns the May 2026 RegCheck MVP into a product that can be installed,
 
 The delivery now includes persisted follow-ups, native PDF, a compliance score, hidden unfinished ISO scope, a documented install path, automated API tests, and a tighter security baseline. The UI is a GRC workspace rather than an MVP playground. The May report remains the historical record of Practice 1; this report is the Practice 3 system description.
 
-Two gaps remain outside the code freeze of 22-12-2026: the mandatory demo video, and a healthy public API. Until the API responds, evaluators should run the tagged repositories locally or with `make up-fullstack` and use the documented demo account.
+One operational gap remains after 22-12-2026: a healthy public API. Until the API responds, evaluators should run the tagged repositories locally or with `make up-fullstack` and use the documented demo account. This recovery delivery omits the demonstration video.
 
 ---
 
