@@ -85,6 +85,8 @@ Open http://localhost:3001. The browser calls the API at `VITE_API_BASE_URL` (`h
 | `make ci` | Typecheck, lint, and production build |
 | `make audit` | Production dependency audit |
 
+On Railway, deploy the current `main` branch. Older May commits can miss `frontend/src/lib/api-base-url.ts` because `lib/` was previously gitignored.
+
 ## Basic usage
 
 1. Sign in with the demo account or create a new one. Passwords need 12+ characters with upper, lower, digit, and symbol.
